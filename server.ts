@@ -185,6 +185,10 @@ async function startServer() {
     }
   });
 
+  app.get('/', (_req, res) => {
+    res.redirect('/Pau-GambitoWeb/');
+  });
+
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -193,10 +197,10 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distPath = path.resolve(__dirname, 'dist');
+    const distPath = path.resolve(import.meta.dirname, 'dist');
     if (fs.existsSync(distPath)) {
-      app.use(express.static(distPath));
-      app.get('/{*splat}', (_req, res) => {
+      app.use('/Pau-GambitoWeb', express.static(distPath));
+      app.get('/Pau-GambitoWeb/{*splat}', (_req, res) => {
         res.sendFile(path.join(distPath, 'index.html'));
       });
     }

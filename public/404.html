@@ -5,12 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gambito — Academia de Ajedrez</title>
     <script>
-      // Redirección SPA para GitHub Pages preservando rutas hash
       (function () {
         var l = window.location;
-        if (!l.hash) {
-          l.replace(l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') + l.pathname.replace(/[^/]+$/, '') + '#/');
-        }
+        var base = '/Pau-GambitoWeb/';
+        var routePart = l.pathname.indexOf(base) === 0
+          ? l.pathname.slice(base.length).replace(/^\/+/, '')
+          : '';
+        var hashTarget = routePart ? '#/' + routePart : '#/';
+        l.replace(l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') + base + hashTarget);
       })();
     </script>
   </head>
