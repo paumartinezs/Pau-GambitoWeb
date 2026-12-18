@@ -4,21 +4,21 @@ import {
   BookOpen,
   Bot,
   Compass,
-  Flame,
+  Palette,
   Puzzle,
   Sparkles,
   Trash2,
-  Trophy,
 } from 'lucide-react';
 import heroChessImg from '../assets/images/hero_chess_walnut_1797596518598.jpg';
+import { BotAvatar } from '../components/BotAvatar';
 import { useAuth } from '../context/AuthContext';
+import { CHESS_BOTS } from '../data/bots';
 import { ACADEMY_LESSONS } from '../data/lessons';
 import { OPENINGS_LIBRARY } from '../data/openings';
-import { CHESS_BOTS } from '../data/bots';
 import { TACTICAL_PUZZLES } from '../data/puzzles';
 import { AnalyzedGameRecord } from '../types/chess';
 
-export type AppRoute = 'home' | 'puzzles' | 'learn' | 'bots' | 'analysis';
+export type AppRoute = 'home' | 'puzzles' | 'learn' | 'bots' | 'analysis' | 'appearance';
 
 interface HomeViewProps {
   onNavigate: (route: AppRoute, learnTab?: 'lessons' | 'openings') => void;
@@ -26,11 +26,12 @@ interface HomeViewProps {
 }
 
 export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenSavedAnalysis }) => {
-  const { user, profile, analyzedGames, deleteAnalyzedGame, signInWithGoogle, signingIn } = useAuth();
+  const { user, profile, progressMap, analyzedGames, deleteAnalyzedGame, signInWithGoogle, signingIn } =
+    useAuth();
 
   const stats = [
-    { label: 'Elo de Puzles', value: profile.puzzleElo, sub: 'Clasificación táctica' },
-    { label: 'Racha Actual', value: profile.puzzleStreak, sub: `Mejor: ${profile.bestPuzzleStreak}` },
+    { label: 'Elo de puzles', value: profile.puzzleElo, sub: 'Táctica' },
+    { label: 'Racha actual', value: profile.puzzleStreak, sub: `Máxima: ${profile.bestPuzzleStreak}` },
     {
       label: 'Lecciones',
       value: `${profile.lessonsCompletedCount}/${ACADEMY_LESSONS.length}`,
@@ -39,241 +40,297 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenSavedAnaly
     {
       label: 'Aperturas',
       value: `${profile.openingsMasteredCount}/${OPENINGS_LIBRARY.length}`,
-      sub: 'Dominadas',
+      sub: 'Practicadas',
     },
     {
-      label: 'Bots Derrotados',
+      label: 'Bots derrotados',
       value: `${profile.botsDefeatedCount}/${CHESS_BOTS.length}`,
-      sub: 'Rivales de academia',
+      sub: '450 – 2200 Elo',
     },
   ];
 
-  const modules = [
+  const primaryActions = [
     {
-      title: 'Puzles Tácticos',
-      meta: `${TACTICAL_PUZZLES.length} desafíos · 620–1590 Elo`,
-      desc: 'Entrena combinaciones reales de mate, horquillas, clavadas y sacrificios con respuesta automática.',
-      action: 'Resolver puzles',
+      title: 'Jugar contra bots',
+      meta: '6 rivales · 450 a 2200 Elo',
+      desc: 'Elige rival, color, barra de evaluación, asistencia, premove y flechas de amenaza.',
+      action: 'Configurar partida',
+      icon: Bot,
+      onClick: () => onNavigate('bots'),
+    },
+    {
+      title: 'Puzles tácticos',
+      meta: `${TACTICAL_PUZZLES.length} ejercicios · 620–1590 Elo`,
+      desc: 'Mates clásicos, clavadas, horquillas y sacrificios con respuesta automática del rival.',
+      action: 'Abrir puzles',
       icon: Puzzle,
       onClick: () => onNavigate('puzzles'),
     },
     {
-      title: 'Lecciones por Nivel',
-      meta: `${ACADEMY_LESSONS.length} lecciones · Principiante a Avanzado`,
-      desc: 'Aprende paso a paso control del centro, enroque, ataques dobles, oposición y profilaxis.',
-      action: 'Ir a lecciones',
+      title: 'Lecciones por nivel',
+      meta: `${ACADEMY_LESSONS.length} unidades · Principiante a Avanzado`,
+      desc: 'Control del centro, seguridad del rey, táctica básica y finales clave sobre el tablero.',
+      action: 'Ver lecciones',
       icon: BookOpen,
       onClick: () => onNavigate('learn', 'lessons'),
     },
     {
-      title: 'Aperturas Gratis',
-      meta: `${OPENINGS_LIBRARY.length} repertorios ECO · Modo práctica`,
-      desc: 'Explora Italiana, Española, Siciliana Najdorf, Londres o Gambito de Rey jugada a jugada.',
+      title: 'Aperturas clásicas',
+      meta: `${OPENINGS_LIBRARY.length} repertorios ECO`,
+      desc: 'Italiana, Española, Siciliana Najdorf, Londres, India de Rey y modo práctica sin coste.',
       action: 'Explorar aperturas',
       icon: Compass,
       onClick: () => onNavigate('learn', 'openings'),
     },
     {
-      title: 'Bots por Elo',
-      meta: '6 personalidades · 450 a 2200 Elo',
-      desc: 'Juega con Blancas o Negras contra rivales calibrados y analiza tus partidas al instante.',
-      action: 'Desafiar a un bot',
-      icon: Bot,
-      onClick: () => onNavigate('bots'),
-    },
-    {
-      title: 'Análisis con IA',
-      meta: 'Evaluación jugada a jugada · Entrenador IA',
-      desc: 'Pega un PGN, descubre tus jugadas brillantes o blunders y consulta al Gran Maestro en directo.',
-      action: 'Analizar partida',
+      title: 'Análisis de partidas',
+      meta: 'PGN · Evaluación y entrenador',
+      desc: 'Clasifica cada jugada con escala de colores y consulta ideas sobre la posición actual.',
+      action: 'Analizar PGN',
       icon: Sparkles,
       onClick: () => onNavigate('analysis'),
+    },
+    {
+      title: 'Apariencia y tablero',
+      meta: '6 temas · 3 estilos de piezas',
+      desc: 'Personaliza colores del tablero, silueta de piezas, coordenadas y animaciones.',
+      action: 'Ajustar diseño',
+      icon: Palette,
+      onClick: () => onNavigate('appearance'),
     },
   ];
 
   return (
-    <div className="space-y-8">
-      {/* Hero Banner */}
-      <section className="relative overflow-hidden rounded-2xl border border-[#D3CBB8] dark:border-[#33403A] bg-[#151C19]">
+    <div className="space-y-7 animate-view-enter">
+      {/* Cabecera principal compacta y funcional */}
+      <section className="rounded-lg border border-[#3D3B37] bg-[#21201D] overflow-hidden shadow-sm">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between z-10 bg-[#151C19]">
+          <div className="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div>
-              <p className="text-xs font-medium tracking-wide text-[#D9AE4E]">
-                Academia de Ajedrez · 100% gratuita
+              <p className="text-xs font-medium text-[#A3A199]">
+                Gambito · Club y academia gratuita en español
               </p>
-              <h1 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#F3EFE6]">
-                Domina el tablero con cálculo, criterio y precisión
+              <h1 className="mt-2 font-serif text-3xl sm:text-4xl font-bold leading-tight text-[#F1F0EC]">
+                Entrena táctica, aperturas y partidas contra bots
               </h1>
-              <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-[#A7B3AC]">
-                Resuelve táctica progresiva, practica aperturas clásicas sin muros de pago, desafía a
-                nuestros seis bots calibrados por Elo y revisa cada jugada con un Gran Maestro IA.
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#B9B7AF]">
+                Todo el contenido permanece abierto y guarda tu progreso localmente en el navegador,
+                con opción de sincronizar mediante Google.
               </p>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                onClick={() => onNavigate('puzzles')}
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] rounded-xl bg-[#D9AE4E] px-5 py-2.5 text-sm font-semibold text-[#0E1311] hover:brightness-105 transition whitespace-nowrap cursor-pointer"
+                onClick={() => onNavigate('bots')}
+                className="g-btn-press inline-flex items-center justify-center gap-2 min-h-[46px] rounded-md bg-[#81B64C] hover:bg-[#95BB4A] px-5 text-sm font-semibold text-white whitespace-nowrap cursor-pointer"
               >
-                <span>Comenzar entrenamiento táctico</span>
+                <span>Jugar contra un bot</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('analysis')}
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] rounded-xl border border-[#33403A] bg-[#1E2723] px-5 py-2.5 text-sm font-medium text-[#F3EFE6] hover:border-[#D9AE4E] transition whitespace-nowrap cursor-pointer"
+                onClick={() => onNavigate('puzzles')}
+                className="g-btn-press inline-flex items-center justify-center gap-2 min-h-[46px] rounded-md border border-[#474540] bg-[#2B2926] hover:bg-[#35332F] px-5 text-sm font-medium text-[#F1F0EC] whitespace-nowrap cursor-pointer"
               >
-                <span>Analizar un PGN</span>
+                <span>Resolver puzles</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('appearance')}
+                className="g-btn-press inline-flex items-center justify-center gap-2 min-h-[46px] rounded-md px-3 text-xs font-medium text-[#B9B7AF] hover:text-[#F1F0EC] whitespace-nowrap cursor-pointer"
+              >
+                <span>Personalizar tablero</span>
               </button>
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative min-h-[210px] lg:min-h-[320px] bg-[#1E2723]">
+          <div className="lg:col-span-4 relative min-h-[180px] lg:min-h-full bg-[#2B2926]">
             <img
               src={heroChessImg}
-              alt="Piezas de ajedrez artesanales de nogal y obsidiana sobre tablero de madera"
+              alt="Tablero y piezas clásicas de ajedrez"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover lg:absolute lg:inset-0"
             />
-            <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#151C19] via-[#151C19]/35 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#21201D] via-[#21201D]/25 to-transparent pointer-events-none" />
           </div>
         </div>
       </section>
 
-      {/* Progress Strip */}
-      <section aria-label="Resumen de progreso">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
-          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#171D1A] dark:text-[#F3EFE6]">
-            Tu progreso en la academia
+      {/* Panel compacto de progreso */}
+      <section aria-label="Panel de progreso" className="space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-sm font-bold text-[#1F1E1B] dark:text-[#F1F0EC]">
+            Progreso registrado
           </h2>
           {!user && (
             <button
               type="button"
-              onClick={signInWithGoogle}
+              onClick={() => void signInWithGoogle()}
               disabled={signingIn}
-              className="min-h-[44px] rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] px-4 py-2 text-xs font-semibold text-[#171D1A] dark:text-[#F3EFE6] hover:border-[#D9AE4E] transition cursor-pointer"
+              className="g-btn-press text-xs font-medium text-[#4A90E2] hover:underline cursor-pointer"
             >
-              {signingIn ? 'Conectando...' : 'Sincronizar progreso con Google'}
+              {signingIn ? 'Conectando...' : 'Sincronizar con Google'}
             </button>
           )}
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          {stats.map((st) => (
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 border border-[#D3CFC5] dark:border-[#3D3B37] rounded-lg bg-white dark:bg-[#262522] divide-y sm:divide-y-0 sm:divide-x divide-[#D3CFC5] dark:divide-[#3D3B37] overflow-hidden">
+          {stats.map((st, idx) => (
             <div
               key={st.label}
-              className="rounded-2xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] p-4"
+              style={{ animationDelay: `${idx * 35}ms` }}
+              className="animate-stagger-item px-4 py-3.5"
             >
-              <p className="text-xs font-medium text-[#56615B] dark:text-[#A7B3AC]">{st.label}</p>
-              <p className="mt-1.5 font-mono-chess text-2xl font-bold text-[#171D1A] dark:text-[#F3EFE6]">
+              <p className="text-[11px] font-medium text-[#5C5A54] dark:text-[#A3A199]">
+                {st.label}
+              </p>
+              <p className="mt-1 font-mono-chess text-xl font-bold text-[#1F1E1B] dark:text-[#F1F0EC]">
                 {st.value}
               </p>
-              <p className="mt-1 text-xs text-[#56615B] dark:text-[#A7B3AC]">{st.sub}</p>
+              <p className="text-[11px] text-[#5C5A54] dark:text-[#A3A199]">{st.sub}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Quick Access Modules */}
-      <section aria-label="Módulos de entrenamiento">
-        <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#171D1A] dark:text-[#F3EFE6] mb-3">
-          Áreas de entrenamiento
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          {modules.map((mod) => {
-            const Icon = mod.icon;
-            return (
-              <button
-                key={mod.title}
-                type="button"
-                onClick={mod.onClick}
-                className="group text-left rounded-2xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] p-5 hover:border-[#D9AE4E] transition flex flex-col justify-between min-h-[168px] cursor-pointer"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs font-medium text-[#56615B] dark:text-[#A7B3AC]">
-                      {mod.meta}
-                    </span>
-                    <Icon className="w-5 h-5 text-[#D9AE4E] shrink-0" />
+      {/* Dos columnas funcionales: Áreas de práctica y Vista rápida de bots */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <section aria-label="Módulos de entrenamiento" className="lg:col-span-8 space-y-2.5">
+          <h2 className="text-sm font-bold text-[#1F1E1B] dark:text-[#F1F0EC]">
+            Áreas de práctica
+          </h2>
+          <div className="rounded-lg border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] divide-y divide-[#D3CFC5] dark:divide-[#3D3B37] overflow-hidden">
+            {primaryActions.map((mod, idx) => {
+              const Icon = mod.icon;
+              return (
+                <button
+                  key={mod.title}
+                  type="button"
+                  onClick={mod.onClick}
+                  style={{ animationDelay: `${idx * 35}ms` }}
+                  className="animate-stagger-item group w-full text-left px-4 py-3.5 hover:bg-[#F7F6F2] dark:hover:bg-[#302E2B] transition-colors flex items-center justify-between gap-4 cursor-pointer"
+                >
+                  <div className="flex items-start gap-3.5 min-w-0">
+                    <div className="w-9 h-9 rounded-md bg-[#E7E4DC] dark:bg-[#302E2B] group-hover:bg-[#81B64C]/18 flex items-center justify-center shrink-0 transition-colors">
+                      <Icon className="w-4 h-4 text-[#1F1E1B] dark:text-[#F1F0EC] group-hover:text-[#81B64C] transition-colors" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        <h3 className="text-sm font-semibold text-[#1F1E1B] dark:text-[#F1F0EC]">
+                          {mod.title}
+                        </h3>
+                        <span className="text-xs text-[#5C5A54] dark:text-[#A3A199]">
+                          {mod.meta}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#5C5A54] dark:text-[#A3A199] mt-0.5 leading-relaxed">
+                        {mod.desc}
+                      </p>
+                    </div>
                   </div>
-                  <h3 className="mt-2 font-serif text-lg font-bold text-[#171D1A] dark:text-[#F3EFE6] group-hover:text-[#D9AE4E] transition-colors">
-                    {mod.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#56615B] dark:text-[#A7B3AC]">
-                    {mod.desc}
-                  </p>
-                </div>
-                <div className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-[#4FB279]">
-                  <span>{mod.action}</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </section>
 
-      {/* Cloud Analyzed Games History */}
-      <section aria-label="Historial de partidas analizadas">
-        <div className="flex items-center justify-between gap-4 mb-3">
-          <div>
-            <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#171D1A] dark:text-[#F3EFE6]">
-              Partidas analizadas guardadas
+                  <span className="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-[#81B64C] shrink-0 whitespace-nowrap">
+                    {mod.action}
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Acceso rápido a los 6 bots */}
+        <section aria-label="Rivales disponibles" className="lg:col-span-4 space-y-2.5">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-bold text-[#1F1E1B] dark:text-[#F1F0EC]">
+              Bots disponibles
             </h2>
-            <p className="text-xs text-[#56615B] dark:text-[#A7B3AC] mt-0.5">
-              {user
-                ? 'Sincronizadas en tu cuenta privada de Firestore.'
-                : 'Guardadas localmente en este dispositivo. Inicia sesión para respaldarlas en la nube.'}
-            </p>
+            <button
+              type="button"
+              onClick={() => onNavigate('bots')}
+              className="text-xs font-medium text-[#81B64C] hover:underline cursor-pointer"
+            >
+              Ver todos
+            </button>
           </div>
-          <div className="hidden sm:flex items-center gap-2 text-xs text-[#56615B] dark:text-[#A7B3AC]">
-            <Trophy className="w-4 h-4 text-[#D9AE4E]" />
-            <span className="font-mono-chess">{profile.puzzlesSolvedCount} puzles resueltos</span>
-            <span aria-hidden="true">·</span>
-            <Flame className="w-4 h-4 text-[#EB7A34]" />
-            <span className="font-mono-chess">Racha {profile.puzzleStreak}</span>
+          <div className="rounded-lg border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] divide-y divide-[#D3CFC5] dark:divide-[#3D3B37] overflow-hidden">
+            {CHESS_BOTS.map((bot, idx) => {
+              const defeated = progressMap[bot.id]?.status === 'defeated';
+              return (
+                <button
+                  key={bot.id}
+                  type="button"
+                  onClick={() => onNavigate('bots')}
+                  style={{ animationDelay: `${idx * 35}ms` }}
+                  className="animate-stagger-item w-full px-3.5 py-2.5 flex items-center justify-between gap-3 hover:bg-[#F7F6F2] dark:hover:bg-[#302E2B] transition-colors text-left cursor-pointer"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <BotAvatar bot={bot} size="sm" />
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-[#1F1E1B] dark:text-[#F1F0EC] truncate">
+                        {bot.name}
+                      </p>
+                      <p className="text-[11px] text-[#5C5A54] dark:text-[#A3A199] truncate">
+                        {bot.title}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    {defeated && (
+                      <span className="text-[10px] font-semibold text-[#81B64C]">Vencido</span>
+                    )}
+                    <span className="font-mono-chess text-xs font-semibold text-[#1F1E1B] dark:text-[#F1F0EC]">
+                      {bot.elo}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
           </div>
+        </section>
+      </div>
+
+      {/* Historial de partidas analizadas */}
+      <section aria-label="Historial de partidas analizadas" className="space-y-2.5">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="text-sm font-bold text-[#1F1E1B] dark:text-[#F1F0EC]">
+            Partidas analizadas
+          </h2>
+          <p className="text-xs text-[#5C5A54] dark:text-[#A3A199]">
+            {user ? 'Sincronizadas en la nube' : 'Guardadas en este dispositivo'}
+          </p>
         </div>
 
         {analyzedGames.length === 0 ? (
-          <div className="rounded-2xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <p className="text-sm font-medium text-[#171D1A] dark:text-[#F3EFE6]">
-                Aún no has guardado ninguna partida analizada.
-              </p>
-              <p className="text-xs text-[#56615B] dark:text-[#A7B3AC] mt-1">
-                Abre el módulo de Análisis con IA, revisa una partida y guárdala para consultarla aquí cuando quieras.
-              </p>
-            </div>
+          <div className="rounded-lg border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-xs text-[#5C5A54] dark:text-[#A3A199]">
+              Aún no hay partidas guardadas. Envía una partida contra bot o pega un PGN en Análisis para revisarla.
+            </p>
             <button
               type="button"
               onClick={() => onNavigate('analysis')}
-              className="min-h-[48px] rounded-xl bg-[#25302B] text-[#F3EFE6] px-4 py-2 text-xs font-semibold hover:bg-[#D9AE4E] hover:text-[#0E1311] transition whitespace-nowrap cursor-pointer"
+              className="g-btn-press min-h-[40px] rounded-md border border-[#D3CFC5] dark:border-[#3D3B37] bg-[#F7F6F2] dark:bg-[#302E2B] px-3.5 text-xs font-semibold text-[#1F1E1B] dark:text-[#F1F0EC] whitespace-nowrap cursor-pointer"
             >
-              Ir a Análisis con IA
+              Ir a Análisis
             </button>
           </div>
         ) : (
-          <div className="divide-y divide-[#D3CBB8] dark:divide-[#33403A] rounded-2xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] overflow-hidden">
+          <div className="divide-y divide-[#D3CFC5] dark:divide-[#3D3B37] rounded-lg border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] overflow-hidden">
             {analyzedGames.map((game) => (
               <div
                 key={game.gameId}
-                className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#ECE6D8]/50 dark:hover:bg-[#25302B]/60 transition-colors"
+                className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F7F6F2] dark:hover:bg-[#302E2B] transition-colors"
               >
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#56615B] dark:text-[#A7B3AC]">
-                    <span className="font-mono-chess font-semibold text-[#D9AE4E]">{game.result}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>
-                      {game.whitePlayer} vs {game.blackPlayer}
-                    </span>
-                    <span aria-hidden="true">·</span>
+                  <p className="text-xs text-[#5C5A54] dark:text-[#A3A199]">
+                    <span className="font-mono-chess font-semibold text-[#81B64C]">{game.result}</span>{' '}
+                    · {game.whitePlayer} vs {game.blackPlayer} ·{' '}
                     <span className="font-mono-chess">
-                      Precisión {game.whiteAccuracy}% / {game.blackAccuracy}%
+                      {game.whiteAccuracy}% / {game.blackAccuracy}%
                     </span>
-                  </div>
-                  <h3 className="mt-1 text-base font-semibold text-[#171D1A] dark:text-[#F3EFE6] truncate">
+                  </p>
+                  <h3 className="text-sm font-semibold text-[#1F1E1B] dark:text-[#F1F0EC] truncate">
                     {game.title}
                   </h3>
                 </div>
@@ -282,15 +339,15 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenSavedAnaly
                   <button
                     type="button"
                     onClick={() => onOpenSavedAnalysis(game)}
-                    className="min-h-[44px] rounded-xl bg-[#4FB279] px-4 py-2 text-xs font-semibold text-[#0E1311] hover:brightness-105 transition whitespace-nowrap cursor-pointer"
+                    className="g-btn-press min-h-[40px] rounded-md bg-[#81B64C] hover:bg-[#95BB4A] px-3.5 text-xs font-semibold text-white whitespace-nowrap cursor-pointer"
                   >
-                    Abrir análisis
+                    Abrir
                   </button>
                   <button
                     type="button"
                     onClick={() => void deleteAnalyzedGame(game.gameId)}
                     aria-label={`Eliminar partida ${game.title}`}
-                    className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-[#D3CBB8] dark:border-[#33403A] text-[#56615B] dark:text-[#A7B3AC] hover:text-[#E04F5F] hover:border-[#E04F5F] transition cursor-pointer"
+                    className="g-btn-press min-h-[40px] min-w-[40px] flex items-center justify-center rounded-md border border-[#D3CFC5] dark:border-[#3D3B37] text-[#5C5A54] dark:text-[#A3A199] hover:text-[#FA412D] hover:border-[#FA412D] cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>

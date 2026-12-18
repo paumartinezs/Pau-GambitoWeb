@@ -45,25 +45,25 @@ export const LearnView: React.FC<LearnViewProps> = ({ initialTab = 'lessons' }) 
   }, [initialTab]);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="space-y-6 animate-view-enter">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D3CFC5] dark:border-[#3D3B37] pb-4">
         <div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#171D1A] dark:text-[#F3EFE6]">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1F1E1B] dark:text-[#F1F0EC]">
             Aprender Ajedrez
           </h1>
-          <p className="text-sm text-[#56615B] dark:text-[#A7B3AC] mt-1">
+          <p className="text-sm text-[#5C5A54] dark:text-[#A3A199] mt-1">
             Lecciones guiadas por nivel y repertorio gratuito de aperturas clásicas.
           </p>
         </div>
 
-        <div className="inline-flex rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] p-1 self-start">
+        <div className="inline-flex rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] p-1 self-start">
           <button
             type="button"
             onClick={() => setSubTab('lessons')}
             className={`min-h-[42px] px-4 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap cursor-pointer ${
               subTab === 'lessons'
-                ? 'bg-[#D9AE4E] text-[#0E1311]'
-                : 'text-[#56615B] dark:text-[#A7B3AC] hover:text-[#171D1A] dark:hover:text-[#F3EFE6]'
+                ? 'bg-[#81B64C] text-[#0E1311]'
+                : 'text-[#5C5A54] dark:text-[#A3A199] hover:text-[#1F1E1B] dark:hover:text-[#F1F0EC]'
             }`}
           >
             Lecciones interactivas
@@ -73,8 +73,8 @@ export const LearnView: React.FC<LearnViewProps> = ({ initialTab = 'lessons' }) 
             onClick={() => setSubTab('openings')}
             className={`min-h-[42px] px-4 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap cursor-pointer ${
               subTab === 'openings'
-                ? 'bg-[#D9AE4E] text-[#0E1311]'
-                : 'text-[#56615B] dark:text-[#A7B3AC] hover:text-[#171D1A] dark:hover:text-[#F3EFE6]'
+                ? 'bg-[#81B64C] text-[#0E1311]'
+                : 'text-[#5C5A54] dark:text-[#A3A199] hover:text-[#1F1E1B] dark:hover:text-[#F1F0EC]'
             }`}
           >
             Aperturas gratis
@@ -160,7 +160,7 @@ const LessonsSubModule: React.FC = () => {
     ? {
         from: currentStep.expectedUci[0].slice(0, 2),
         to: currentStep.expectedUci[0].slice(2, 4),
-        color: '#4FB279',
+        color: '#81B64C',
       }
     : null;
 
@@ -173,11 +173,11 @@ const LessonsSubModule: React.FC = () => {
           return (
             <div
               key={lvl}
-              className="rounded-2xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] p-4"
+              className="rounded-lg border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] p-4"
             >
               <div className="flex items-center justify-between mb-2">
-                <h2 className="text-sm font-bold text-[#171D1A] dark:text-[#F3EFE6]">{lvl}</h2>
-                <span className="font-mono-chess text-xs text-[#56615B] dark:text-[#A7B3AC]">
+                <h2 className="text-sm font-bold text-[#1F1E1B] dark:text-[#F1F0EC]">{lvl}</h2>
+                <span className="font-mono-chess text-xs text-[#5C5A54] dark:text-[#A3A199]">
                   {items[0]?.eloRange}
                 </span>
               </div>
@@ -192,12 +192,12 @@ const LessonsSubModule: React.FC = () => {
                       onClick={() => setSelectedLessonId(item.id)}
                       className={`w-full min-h-[48px] rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between gap-2 transition cursor-pointer ${
                         active
-                          ? 'bg-[#D9AE4E]/15 text-[#171D1A] dark:text-[#F3EFE6] ring-1 ring-[#D9AE4E]'
-                          : 'hover:bg-[#ECE6D8] dark:hover:bg-[#25302B] text-[#56615B] dark:text-[#A7B3AC]'
+                          ? 'bg-[#81B64C]/15 text-[#1F1E1B] dark:text-[#F1F0EC] ring-1 ring-[#81B64C]'
+                          : 'hover:bg-[#ECE6D8] dark:hover:bg-[#302E2B] text-[#5C5A54] dark:text-[#A3A199]'
                       }`}
                     >
                       <span className="text-sm font-medium">{item.title}</span>
-                      {done && <CheckCircle2 className="w-4 h-4 text-[#4FB279] shrink-0" />}
+                      {done && <CheckCircle2 className="w-4 h-4 text-[#81B64C] shrink-0" />}
                     </button>
                   );
                 })}
@@ -222,15 +222,15 @@ const LessonsSubModule: React.FC = () => {
           />
         </div>
 
-        <div className="xl:col-span-5 rounded-2xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] p-5 space-y-4">
+        <div className="xl:col-span-5 rounded-lg border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] p-5 space-y-4">
           <div>
-            <p className="text-xs font-medium text-[#D9AE4E]">
+            <p className="text-xs font-medium text-[#81B64C]">
               {lesson.level} · {lesson.eloRange}
             </p>
-            <h3 className="mt-1 font-serif text-xl font-bold text-[#171D1A] dark:text-[#F3EFE6]">
+            <h3 className="mt-1 font-serif text-xl font-bold text-[#1F1E1B] dark:text-[#F1F0EC]">
               {lesson.title}
             </h3>
-            <p className="mt-1 text-xs text-[#56615B] dark:text-[#A7B3AC] leading-relaxed">
+            <p className="mt-1 text-xs text-[#5C5A54] dark:text-[#A3A199] leading-relaxed">
               {lesson.description}
             </p>
           </div>
@@ -238,21 +238,21 @@ const LessonsSubModule: React.FC = () => {
           {/* Progress bar */}
           <div>
             <div className="flex items-center justify-between text-xs mb-1.5">
-              <span className="text-[#56615B] dark:text-[#A7B3AC]">
+              <span className="text-[#5C5A54] dark:text-[#A3A199]">
                 Paso {stepIndex + 1} de {lesson.steps.length}
               </span>
-              <span className="font-mono-chess font-semibold text-[#4FB279]">{progressPct}%</span>
+              <span className="font-mono-chess font-semibold text-[#81B64C]">{progressPct}%</span>
             </div>
-            <div className="h-2 rounded-full bg-[#ECE6D8] dark:bg-[#25302B] overflow-hidden">
+            <div className="h-2 rounded-full bg-[#ECE6D8] dark:bg-[#302E2B] overflow-hidden">
               <div
-                className="h-full bg-[#4FB279] transition-all duration-300"
+                className="h-full bg-[#81B64C] transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
           </div>
 
-          <div className="rounded-xl bg-[#F7F4EC] dark:bg-[#151C19] border border-[#D3CBB8] dark:border-[#33403A] p-4">
-            <p className="text-sm font-medium text-[#171D1A] dark:text-[#F3EFE6] leading-relaxed">
+          <div className="rounded-xl bg-[#F1EFEA] dark:bg-[#21201D] border border-[#D3CFC5] dark:border-[#3D3B37] p-4">
+            <p className="text-sm font-medium text-[#1F1E1B] dark:text-[#F1F0EC] leading-relaxed">
               {currentStep.instruction}
             </p>
           </div>
@@ -264,14 +264,14 @@ const LessonsSubModule: React.FC = () => {
           )}
 
           {showHint && stepStatus !== 'step_done' && stepStatus !== 'lesson_done' && (
-            <div className="rounded-xl border border-[#4FB279]/40 bg-[#4FB279]/10 p-3 text-xs text-[#171D1A] dark:text-[#F3EFE6]">
+            <div className="rounded-xl border border-[#81B64C]/40 bg-[#81B64C]/10 p-3 text-xs text-[#1F1E1B] dark:text-[#F1F0EC]">
               {currentStep.hint}
             </div>
           )}
 
           {(stepStatus === 'step_done' || stepStatus === 'lesson_done') && (
-            <div className="rounded-xl border border-[#4FB279]/40 bg-[#4FB279]/10 p-3.5 text-sm text-[#171D1A] dark:text-[#F3EFE6]">
-              <p className="font-semibold text-[#4FB279] text-xs mb-1">
+            <div className="rounded-xl border border-[#81B64C]/40 bg-[#81B64C]/10 p-3.5 text-sm text-[#1F1E1B] dark:text-[#F1F0EC]">
+              <p className="font-semibold text-[#81B64C] text-xs mb-1">
                 {stepStatus === 'lesson_done' ? '¡Lección completada!' : '¡Correcto!'}
               </p>
               <p className="text-xs leading-relaxed">{currentStep.successFeedback}</p>
@@ -283,7 +283,7 @@ const LessonsSubModule: React.FC = () => {
               <button
                 type="button"
                 onClick={handleNextStep}
-                className="flex-1 min-h-[48px] rounded-xl bg-[#4FB279] px-4 text-sm font-semibold text-[#0E1311] hover:brightness-105 transition cursor-pointer"
+                className="flex-1 min-h-[48px] rounded-xl bg-[#81B64C] px-4 text-sm font-semibold text-[#0E1311] hover:brightness-105 transition cursor-pointer"
               >
                 Siguiente paso
               </button>
@@ -291,7 +291,7 @@ const LessonsSubModule: React.FC = () => {
               <button
                 type="button"
                 onClick={handleRestartLesson}
-                className="flex-1 min-h-[48px] rounded-xl bg-[#D9AE4E] px-4 text-sm font-semibold text-[#0E1311] hover:brightness-105 transition cursor-pointer"
+                className="flex-1 min-h-[48px] rounded-xl bg-[#81B64C] px-4 text-sm font-semibold text-[#0E1311] hover:brightness-105 transition cursor-pointer"
               >
                 Repetir lección
               </button>
@@ -299,9 +299,9 @@ const LessonsSubModule: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowHint(true)}
-                className="flex-1 min-h-[48px] flex items-center justify-center gap-2 rounded-xl border border-[#D3CBB8] dark:border-[#33403A] px-4 text-xs font-semibold text-[#171D1A] dark:text-[#F3EFE6] hover:border-[#4FB279] transition cursor-pointer"
+                className="flex-1 min-h-[48px] flex items-center justify-center gap-2 rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] px-4 text-xs font-semibold text-[#1F1E1B] dark:text-[#F1F0EC] hover:border-[#81B64C] transition cursor-pointer"
               >
-                <HelpCircle className="w-4 h-4 text-[#4FB279]" />
+                <HelpCircle className="w-4 h-4 text-[#81B64C]" />
                 <span>Pista</span>
               </button>
             )}
@@ -310,7 +310,7 @@ const LessonsSubModule: React.FC = () => {
               type="button"
               onClick={handleRestartLesson}
               aria-label="Reiniciar lección"
-              className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl border border-[#D3CBB8] dark:border-[#33403A] text-[#56615B] dark:text-[#A7B3AC] hover:text-[#171D1A] dark:hover:text-[#F3EFE6] cursor-pointer"
+              className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] text-[#5C5A54] dark:text-[#A3A199] hover:text-[#1F1E1B] dark:hover:text-[#F1F0EC] cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
             </button>
@@ -414,13 +414,13 @@ const OpeningsSubModule: React.FC = () => {
       {/* Search and Category Filters */}
       <div className="flex flex-col md:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-[#56615B] dark:text-[#A7B3AC] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#5C5A54] dark:text-[#A3A199] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar apertura por nombre o código ECO (ej. C50, Siciliana)..."
-            className="w-full min-h-[48px] rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] pl-10 pr-4 text-sm text-[#171D1A] dark:text-[#F3EFE6] placeholder:text-[#56615B] dark:placeholder:text-[#A7B3AC] focus:outline-none focus:border-[#D9AE4E]"
+            className="w-full min-h-[48px] rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] pl-10 pr-4 text-sm text-[#1F1E1B] dark:text-[#F1F0EC] placeholder:text-[#5C5A54] dark:placeholder:text-[#A3A199] focus:outline-none focus:border-[#81B64C]"
           />
         </div>
 
@@ -432,8 +432,8 @@ const OpeningsSubModule: React.FC = () => {
               onClick={() => setCategory(cat)}
               className={`min-h-[44px] px-3.5 rounded-xl text-xs font-semibold transition whitespace-nowrap cursor-pointer ${
                 category === cat
-                  ? 'bg-[#D9AE4E] text-[#0E1311]'
-                  : 'border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] text-[#56615B] dark:text-[#A7B3AC] hover:text-[#171D1A] dark:hover:text-[#F3EFE6]'
+                  ? 'bg-[#81B64C] text-[#0E1311]'
+                  : 'border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] text-[#5C5A54] dark:text-[#A3A199] hover:text-[#1F1E1B] dark:hover:text-[#F1F0EC]'
               }`}
             >
               {cat}
@@ -444,9 +444,9 @@ const OpeningsSubModule: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Openings List */}
-        <div className="lg:col-span-4 rounded-2xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] divide-y divide-[#D3CBB8]/60 dark:divide-[#33403A]/60 max-h-[540px] overflow-y-auto">
+        <div className="lg:col-span-4 rounded-lg border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] divide-y divide-[#D3CFC5]/60 dark:divide-[#3D3B37]/60 max-h-[540px] overflow-y-auto">
           {filtered.length === 0 ? (
-            <p className="p-4 text-sm text-[#56615B] dark:text-[#A7B3AC]">
+            <p className="p-4 text-sm text-[#5C5A54] dark:text-[#A3A199]">
               No se encontraron aperturas para ese filtro.
             </p>
           ) : (
@@ -460,23 +460,23 @@ const OpeningsSubModule: React.FC = () => {
                   onClick={() => setSelectedId(op.id)}
                   className={`w-full min-h-[56px] p-3.5 text-left flex items-center justify-between gap-3 transition cursor-pointer ${
                     active
-                      ? 'bg-[#D9AE4E]/15 text-[#171D1A] dark:text-[#F3EFE6]'
-                      : 'hover:bg-[#ECE6D8]/60 dark:hover:bg-[#25302B]'
+                      ? 'bg-[#81B64C]/15 text-[#1F1E1B] dark:text-[#F1F0EC]'
+                      : 'hover:bg-[#ECE6D8]/60 dark:hover:bg-[#302E2B]'
                   }`}
                 >
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2 text-xs text-[#56615B] dark:text-[#A7B3AC]">
-                      <span className="font-mono-chess font-semibold text-[#D9AE4E]">{op.eco}</span>
+                    <div className="flex items-center gap-2 text-xs text-[#5C5A54] dark:text-[#A3A199]">
+                      <span className="font-mono-chess font-semibold text-[#81B64C]">{op.eco}</span>
                       <span aria-hidden="true">·</span>
                       <span>{op.category}</span>
                       <span aria-hidden="true">·</span>
                       <span>{op.playerColor === 'w' ? 'Blancas' : 'Negras'}</span>
                     </div>
-                    <p className="mt-0.5 text-sm font-semibold text-[#171D1A] dark:text-[#F3EFE6] truncate">
+                    <p className="mt-0.5 text-sm font-semibold text-[#1F1E1B] dark:text-[#F1F0EC] truncate">
                       {op.name}
                     </p>
                   </div>
-                  {mastered && <CheckCircle2 className="w-4 h-4 text-[#4FB279] shrink-0" />}
+                  {mastered && <CheckCircle2 className="w-4 h-4 text-[#81B64C] shrink-0" />}
                 </button>
               );
             })
@@ -504,7 +504,7 @@ const OpeningsSubModule: React.FC = () => {
                     onClick={() => setPly(0)}
                     disabled={ply === 0}
                     aria-label="Ir al inicio"
-                    className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] disabled:opacity-40 cursor-pointer"
+                    className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] disabled:opacity-40 cursor-pointer"
                   >
                     <ChevronsLeft className="w-4 h-4" />
                   </button>
@@ -513,7 +513,7 @@ const OpeningsSubModule: React.FC = () => {
                     onClick={() => setPly((p) => Math.max(0, p - 1))}
                     disabled={ply === 0}
                     aria-label="Jugada anterior"
-                    className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] disabled:opacity-40 cursor-pointer"
+                    className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] disabled:opacity-40 cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -522,7 +522,7 @@ const OpeningsSubModule: React.FC = () => {
                     onClick={() => setPly((p) => Math.min(opening.moves.length, p + 1))}
                     disabled={ply >= opening.moves.length}
                     aria-label="Siguiente jugada"
-                    className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] disabled:opacity-40 cursor-pointer"
+                    className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] disabled:opacity-40 cursor-pointer"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -531,7 +531,7 @@ const OpeningsSubModule: React.FC = () => {
                     onClick={() => setPly(opening.moves.length)}
                     disabled={ply >= opening.moves.length}
                     aria-label="Ir al final"
-                    className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] disabled:opacity-40 cursor-pointer"
+                    className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] disabled:opacity-40 cursor-pointer"
                   >
                     <ChevronsRight className="w-4 h-4" />
                   </button>
@@ -543,7 +543,7 @@ const OpeningsSubModule: React.FC = () => {
                       setPracticeError(false);
                       setPracticeMode(true);
                     }}
-                    className="flex-1 min-h-[48px] flex items-center justify-center gap-2 rounded-xl bg-[#4FB279] px-4 text-xs font-semibold text-[#0E1311] hover:brightness-105 transition whitespace-nowrap cursor-pointer"
+                    className="flex-1 min-h-[48px] flex items-center justify-center gap-2 rounded-xl bg-[#81B64C] px-4 text-xs font-semibold text-[#0E1311] hover:brightness-105 transition whitespace-nowrap cursor-pointer"
                   >
                     <Play className="w-4 h-4" />
                     <span>Practicar línea</span>
@@ -556,7 +556,7 @@ const OpeningsSubModule: React.FC = () => {
                     setPracticeMode(false);
                     setPracticeError(false);
                   }}
-                  className="w-full min-h-[48px] rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] px-4 text-xs font-semibold text-[#171D1A] dark:text-[#F3EFE6] cursor-pointer"
+                  className="w-full min-h-[48px] rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] px-4 text-xs font-semibold text-[#1F1E1B] dark:text-[#F1F0EC] cursor-pointer"
                 >
                   Volver al modo estudio
                 </button>
@@ -564,16 +564,16 @@ const OpeningsSubModule: React.FC = () => {
             </div>
           </div>
 
-          <div className="xl:col-span-5 rounded-2xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] p-5 space-y-4">
+          <div className="xl:col-span-5 rounded-lg border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] p-5 space-y-4">
             <div>
-              <p className="text-xs font-medium text-[#D9AE4E]">
+              <p className="text-xs font-medium text-[#81B64C]">
                 ECO {opening.eco} · {opening.category} · Juegas con{' '}
                 {opening.playerColor === 'w' ? 'Blancas' : 'Negras'}
               </p>
-              <h3 className="mt-1 font-serif text-xl font-bold text-[#171D1A] dark:text-[#F3EFE6]">
+              <h3 className="mt-1 font-serif text-xl font-bold text-[#1F1E1B] dark:text-[#F1F0EC]">
                 {opening.name}
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#56615B] dark:text-[#A7B3AC]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#5C5A54] dark:text-[#A3A199]">
                 {opening.summary}
               </p>
             </div>
@@ -582,10 +582,10 @@ const OpeningsSubModule: React.FC = () => {
               <div
                 className={`rounded-xl p-3.5 text-xs border ${
                   practiceDone
-                    ? 'border-[#4FB279]/50 bg-[#4FB279]/10 text-[#4FB279]'
+                    ? 'border-[#81B64C]/50 bg-[#81B64C]/10 text-[#81B64C]'
                     : practiceError
                       ? 'border-[#E04F5F]/50 bg-[#E04F5F]/10 text-[#E04F5F]'
-                      : 'border-[#D9AE4E]/40 bg-[#D9AE4E]/10 text-[#171D1A] dark:text-[#F3EFE6]'
+                      : 'border-[#81B64C]/40 bg-[#81B64C]/10 text-[#1F1E1B] dark:text-[#F1F0EC]'
                 }`}
               >
                 {practiceDone
@@ -609,8 +609,8 @@ const OpeningsSubModule: React.FC = () => {
                     onClick={() => setPly(idx + 1)}
                     className={`px-2.5 py-1.5 rounded-lg font-mono-chess text-xs transition cursor-pointer ${
                       isCurrent
-                        ? 'bg-[#D9AE4E] text-[#0E1311] font-bold'
-                        : 'bg-[#F7F4EC] dark:bg-[#151C19] text-[#171D1A] dark:text-[#F3EFE6] hover:bg-[#ECE6D8] dark:hover:bg-[#25302B]'
+                        ? 'bg-[#81B64C] text-[#0E1311] font-bold'
+                        : 'bg-[#F1EFEA] dark:bg-[#21201D] text-[#1F1E1B] dark:text-[#F1F0EC] hover:bg-[#ECE6D8] dark:hover:bg-[#302E2B]'
                     }`}
                   >
                     {idx % 2 === 0 ? `${moveNumber}. ` : ''}
@@ -621,21 +621,21 @@ const OpeningsSubModule: React.FC = () => {
             </div>
 
             {activeMoveNote && (
-              <div className="rounded-xl bg-[#F7F4EC] dark:bg-[#151C19] border border-[#D3CBB8] dark:border-[#33403A] p-3.5">
-                <p className="font-mono-chess text-xs font-bold text-[#D9AE4E] mb-1">
+              <div className="rounded-xl bg-[#F1EFEA] dark:bg-[#21201D] border border-[#D3CFC5] dark:border-[#3D3B37] p-3.5">
+                <p className="font-mono-chess text-xs font-bold text-[#81B64C] mb-1">
                   Jugada: {activeMoveNote.san}
                 </p>
-                <p className="text-xs leading-relaxed text-[#171D1A] dark:text-[#F3EFE6]">
+                <p className="text-xs leading-relaxed text-[#1F1E1B] dark:text-[#F1F0EC]">
                   {activeMoveNote.comment}
                 </p>
               </div>
             )}
 
             <div>
-              <h4 className="text-xs font-semibold text-[#171D1A] dark:text-[#F3EFE6] mb-1.5">
+              <h4 className="text-xs font-semibold text-[#1F1E1B] dark:text-[#F1F0EC] mb-1.5">
                 Ideas estratégicas clave
               </h4>
-              <ul className="space-y-1 text-xs text-[#56615B] dark:text-[#A7B3AC] list-disc pl-4">
+              <ul className="space-y-1 text-xs text-[#5C5A54] dark:text-[#A3A199] list-disc pl-4">
                 {opening.keyIdeas.map((idea) => (
                   <li key={idea}>{idea}</li>
                 ))}
@@ -646,7 +646,7 @@ const OpeningsSubModule: React.FC = () => {
               <AlertTriangle className="w-4 h-4 text-[#F5B041] shrink-0 mt-0.5" />
               <div>
                 <p className="text-xs font-semibold text-[#F5B041]">Trampa común a vigilar</p>
-                <p className="text-xs text-[#171D1A] dark:text-[#F3EFE6] mt-0.5 leading-relaxed">
+                <p className="text-xs text-[#1F1E1B] dark:text-[#F1F0EC] mt-0.5 leading-relaxed">
                   {opening.trapWarning}
                 </p>
               </div>

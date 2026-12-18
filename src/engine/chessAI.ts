@@ -1,4 +1,4 @@
-import { Move, PieceType } from '../types/chess';
+import { Color, Move, MoveClassification, PieceType, Square } from '../types/chess';
 import {
   applyRawMove,
   generateLegalRawMoves,
@@ -304,3 +304,203 @@ export function uciToFromTo(uci: string): { from: number; to: number } | null {
   if (from < 0 || to < 0) return null;
   return { from, to };
 }
+
+export interface MoveEvaluationResult {
+  classification: MoveClassification;
+  evalAfterWhiteCp: number;
+  evalLossCp: number;
+  bestMoveUci: string;
+  bestMoveSan: string;
+  comment: string;
+}
+
+// Calcula la suma de material (sin rey) de un bando
+function countSideMaterial(fen: string, color: Color): number {
+  const state = parseFen(fen);
+  let total = 0;
+  for (let i = 0; i < 64; i++) {
+    const p = state.board[i];
+    if (p && p.color === color && p.type !== 'k') {
+      total += PIECE_VALUES[p.type];
+    }
+  }
+  return total;
+}
+
+// Detecta si el jugador dejó una pieza de valor sacrificada en una jugada casi óptima
+function isMaterialSacrifice(fenBefore: string, fenAfter: string, playedMove: Move): boolean {
+  if (playedMove.piece === 'p' || playedMove.piece === 'k') return false;
+  const beforeMat = countSideMaterial(fenBefore, playedMove.color);
+  const afterMat = countSideMaterial(fenAfter, playedMove.color);
+  if (afterMat > beforeMat) return false;
+
+  const stateAfter = parseFen(fenAfter);
+  const oppLegal = generateLegalRawMoves(stateAfter);
+  const destIdx = squareToIndex(playedMove.to);
+  if (destIdx < 0) return false;
+
+  const movedValue = PIECE_VALUES[playedMove.piece];
+  const capturedValue = playedMove.captured ? PIECE_VALUES[playedMove.captured] : 0;
+
+  // La casilla destino es atacada por el rival tras la jugada y el intercambio aparente favorece al rival
+  const attackedByOpponent = oppLegal.some((m) => m.to === destIdx);
+  return attackedByOpponent && movedValue > capturedValue + 100;
+}
+
+// Formatea centipeones para mostrar en los comentarios de jugada
+function formatCpShort(cpWhite: number): string {
+  if (Math.abs(cpWhite) >= 9000) {
+    return cpWhite > 0 ? '+M' : '-M';
+  }
+  const pawns = cpWhite / 100;
+  return `${pawns >= 0 ? '+' : ''}${pawns.toFixed(1)}`;
+}
+
+/**
+ * Clasifica una jugada usando la pérdida real de evaluación (centipeones)
+ * entre la mejor jugada disponible y la jugada ejecutada (estilo chess.com).
+ */
+export function classifyMoveByEvalLoss(
+  fenBefore: string,
+  playedUci: string,
+  depth = 2,
+): MoveEvaluationResult | null {
+  const stateBefore = parseFen(fenBefore);
+  const moverColor = stateBefore.turn;
+  const isWhite = moverColor === 'w';
+
+  const bestResult = getBestMoveEvaluation(fenBefore, depth);
+  const applied = makeMoveUci(fenBefore, playedUci);
+  if (!bestResult || !applied) return null;
+
+  const bestApplied = makeMoveUci(fenBefore, bestResult.bestUci);
+  const bestMoveSan = bestApplied?.move.san || bestResult.bestUci;
+
+  // Evaluamos la posición tras la jugada ejecutada usando la misma profundidad efectiva
+  const nextState = parseFen(applied.fen);
+  const nextLegal = generateLegalRawMoves(nextState);
+  let evalAfterWhiteCp: number;
+  if (nextLegal.length === 0) {
+    evalAfterWhiteCp = isInCheck(nextState, nextState.turn)
+      ? nextState.turn === 'w'
+        ? -100000
+        : 100000
+      : 0;
+  } else if (depth <= 1) {
+    evalAfterWhiteCp = evaluateBoardWhiteCp(applied.fen);
+  } else {
+    evalAfterWhiteCp = minimax(
+      applied.fen,
+      Math.max(0, depth - 1),
+      -Infinity,
+      Infinity,
+      nextState.turn === 'w',
+      1,
+    );
+  }
+
+  // Convertimos ambas evaluaciones al punto de vista del jugador que mueve
+  const bestForMover = isWhite ? bestResult.evalCp : -bestResult.evalCp;
+  const playedForMover = isWhite ? evalAfterWhiteCp : -evalAfterWhiteCp;
+  const evalLossCp = Math.max(0, Math.round(bestForMover - playedForMover));
+
+  let classification: MoveClassification;
+  let comment: string;
+  const isBestUci = playedUci.slice(0, 4) === bestResult.bestUci.slice(0, 4);
+  const evalText = formatCpShort(evalAfterWhiteCp);
+
+  if (Math.abs(evalAfterWhiteCp) >= 9000 && playedForMover > 0) {
+    classification = 'BEST';
+    comment = `Secuencia de mate forzada (${evalText}).`;
+  } else if (
+    evalLossCp <= 18 &&
+    playedForMover >= -50 &&
+    isMaterialSacrifice(fenBefore, applied.fen, applied.move)
+  ) {
+    classification = 'BRILLIANT';
+    comment = `Sacrificio táctico sólido que mantiene la ventaja o la iniciativa (${evalText}).`;
+  } else if (isBestUci || evalLossCp <= 12) {
+    classification = 'BEST';
+    comment = `Es la mejor continuación encontrada por el motor (${evalText}).`;
+  } else if (evalLossCp <= 35) {
+    classification = 'EXCELLENT';
+    comment = `Muy buena jugada, cede apenas ${(evalLossCp / 100).toFixed(2)} peones frente a ${bestMoveSan}.`;
+  } else if (evalLossCp <= 80) {
+    classification = 'GOOD';
+    comment = `Jugada razonable (${evalText}). ${bestMoveSan} era ligeramente más precisa.`;
+  } else if (evalLossCp <= 165) {
+    classification = 'INACCURACY';
+    comment = `Imprecisión: pierde ${(evalLossCp / 100).toFixed(2)} peones. Mejor opción: ${bestMoveSan}.`;
+  } else if (evalLossCp <= 310) {
+    classification = 'MISTAKE';
+    comment = `Error táctico o posicional (-${(evalLossCp / 100).toFixed(2)}). La alternativa fuerte era ${bestMoveSan}.`;
+  } else if (evalLossCp >= 9000) {
+    classification = 'BLUNDER';
+    comment = `Error grave: permite jaque mate (${evalText}). Debiste considerar ${bestMoveSan}.`;
+  } else {
+    classification = 'BLUNDER';
+    comment = `Error grave: deja escapar ${(evalLossCp / 100).toFixed(2)} peones (${evalText}). Debiste considerar ${bestMoveSan}.`;
+  }
+
+  return {
+    classification,
+    evalAfterWhiteCp,
+    evalLossCp,
+    bestMoveUci: bestResult.bestUci,
+    bestMoveSan,
+    comment,
+  };
+}
+
+/**
+ * Calcula la principal amenaza táctica del oponente si pudiera mover en la posición actual.
+ */
+export function getOpponentThreatArrow(
+  fen: string,
+  opponentColor: Color,
+  depth = 2,
+): { from: Square; to: Square; san: string } | null {
+  const state = parseFen(fen);
+  // Si el turno ya es del oponente, evaluamos su mejor jugada; si no, simulamos un "turno nulo" seguro
+  const threatState =
+    state.turn === opponentColor
+      ? state
+      : {
+          ...state,
+          turn: opponentColor,
+          enPassant: '-',
+        };
+
+  // Si el rey del jugador activo quedara en jaque en el turno nulo, no calculamos amenaza artificial
+  const activeColor: Color = opponentColor === 'w' ? 'b' : 'w';
+  if (state.turn !== opponentColor && isInCheck(threatState, activeColor)) {
+    return null;
+  }
+
+  const threatFen = serializeFen(threatState);
+  const res = getBestMoveEvaluation(threatFen, depth);
+  if (!res) return null;
+
+  const applied = makeMoveUci(threatFen, res.bestUci);
+  if (!applied) return null;
+
+  // Solo mostramos flecha si la amenaza es real (captura, jaque o ganancia material clara)
+  const evalBefore = evaluateBoardWhiteCp(threatFen);
+  const evalAfter = evaluateBoardWhiteCp(applied.fen);
+  const swing =
+    opponentColor === 'w' ? evalAfter - evalBefore : evalBefore - evalAfter;
+  const isSeriousThreat =
+    Boolean(applied.move.captured) ||
+    applied.move.san.includes('+') ||
+    applied.move.san.includes('#') ||
+    swing >= 90;
+
+  if (!isSeriousThreat) return null;
+
+  return {
+    from: applied.move.from,
+    to: applied.move.to,
+    san: applied.move.san,
+  };
+}
+

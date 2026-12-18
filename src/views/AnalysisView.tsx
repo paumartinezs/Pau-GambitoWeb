@@ -243,11 +243,11 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
     if (!candidate) return null;
     const byUci = makeMoveUci(activeMove.fenBefore, candidate);
     if (byUci && byUci.move.uci !== activeMove.uci) {
-      return { from: byUci.move.from, to: byUci.move.to, color: '#4FB279' };
+      return { from: byUci.move.from, to: byUci.move.to, color: '#81B64C' };
     }
     const bySan = makeMoveSan(activeMove.fenBefore, candidate);
     if (bySan && bySan.move.uci !== activeMove.uci) {
-      return { from: bySan.move.from, to: bySan.move.to, color: '#4FB279' };
+      return { from: bySan.move.from, to: bySan.move.to, color: '#81B64C' };
     }
     return null;
   }, [showBestArrow, activeMove]);
@@ -332,13 +332,13 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="space-y-6 animate-view-enter">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D3CFC5] dark:border-[#3D3B37] pb-4">
         <div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#171D1A] dark:text-[#F3EFE6]">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1F1E1B] dark:text-[#F1F0EC]">
             Análisis de Partidas con IA
           </h1>
-          <p className="text-sm text-[#56615B] dark:text-[#A7B3AC] mt-1">
+          <p className="text-sm text-[#5C5A54] dark:text-[#A3A199] mt-1">
             Revisión jugada a jugada con precisión, clasificación y entrenador personal en directo.
           </p>
         </div>
@@ -348,7 +348,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
             type="button"
             onClick={handleSaveCloud}
             disabled={savedFlag}
-            className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#4FB279] px-4 text-xs font-semibold text-[#0E1311] disabled:opacity-70 hover:brightness-105 transition whitespace-nowrap cursor-pointer self-start"
+            className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#81B64C] px-4 text-xs font-semibold text-[#0E1311] disabled:opacity-70 hover:brightness-105 transition whitespace-nowrap cursor-pointer self-start"
           >
             {savedFlag ? (
               <>
@@ -366,9 +366,9 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
       </div>
 
       {/* PGN Input + 3 Sample Games */}
-      <section className="rounded-2xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] p-5 space-y-4">
+      <section className="rounded-lg border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-[#171D1A] dark:text-[#F3EFE6]">
+          <span className="text-xs font-semibold text-[#1F1E1B] dark:text-[#F1F0EC]">
             Partidas de ejemplo listas:
           </span>
           <div className="flex flex-wrap gap-2">
@@ -380,7 +380,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
                   setPgnInput(sample.pgn);
                   setErrorMsg(null);
                 }}
-                className="min-h-[40px] rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-[#F7F4EC] dark:bg-[#151C19] px-3 py-1.5 text-xs font-medium text-[#171D1A] dark:text-[#F3EFE6] hover:border-[#D9AE4E] transition cursor-pointer"
+                className="min-h-[40px] rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] bg-[#F1EFEA] dark:bg-[#21201D] px-3 py-1.5 text-xs font-medium text-[#1F1E1B] dark:text-[#F1F0EC] hover:border-[#81B64C] transition cursor-pointer"
               >
                 {sample.title}
               </button>
@@ -394,7 +394,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
           rows={4}
           aria-label="Entrada de partida en formato PGN"
           placeholder="Pega aquí el PGN de tu partida (ej. 1. e4 e5 2. Cf3 Cc6...)"
-          className="w-full rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-[#F7F4EC] dark:bg-[#151C19] p-3.5 font-mono-chess text-xs text-[#171D1A] dark:text-[#F3EFE6] focus:outline-none focus:border-[#D9AE4E]"
+          className="w-full rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] bg-[#F1EFEA] dark:bg-[#21201D] p-3.5 font-mono-chess text-xs text-[#1F1E1B] dark:text-[#F1F0EC] focus:outline-none focus:border-[#81B64C]"
         />
 
         {errorMsg && (
@@ -402,14 +402,14 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-[#56615B] dark:text-[#A7B3AC]">
+          <p className="text-xs text-[#5C5A54] dark:text-[#A3A199]">
             Admite notación estándar PGN en inglés (Nf3, Qxf7#, O-O).
           </p>
           <button
             type="button"
             onClick={() => void runGeminiAnalysis(pgnInput)}
             disabled={analyzing}
-            className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#D9AE4E] px-5 text-xs font-semibold text-[#0E1311] hover:brightness-105 disabled:opacity-60 transition cursor-pointer"
+            className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#81B64C] px-5 text-xs font-semibold text-[#0E1311] hover:brightness-105 disabled:opacity-60 transition cursor-pointer"
           >
             {analyzing ? (
               <>
@@ -433,25 +433,25 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
           <div className="lg:col-span-6 space-y-3">
             {/* Accuracy Header */}
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] p-3 flex items-center justify-between">
+              <div className="rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] p-3 flex items-center justify-between">
                 <div className="min-w-0">
-                  <span className="text-[11px] text-[#56615B] dark:text-[#A7B3AC] block">Blancas</span>
-                  <span className="text-xs font-semibold text-[#171D1A] dark:text-[#F3EFE6] truncate block">
+                  <span className="text-[11px] text-[#5C5A54] dark:text-[#A3A199] block">Blancas</span>
+                  <span className="text-xs font-semibold text-[#1F1E1B] dark:text-[#F1F0EC] truncate block">
                     {analysis.whitePlayer}
                   </span>
                 </div>
-                <span className="font-mono-chess text-lg font-bold text-[#4FB279]">
+                <span className="font-mono-chess text-lg font-bold text-[#81B64C]">
                   {analysis.whiteAccuracy}%
                 </span>
               </div>
-              <div className="rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] p-3 flex items-center justify-between">
+              <div className="rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] p-3 flex items-center justify-between">
                 <div className="min-w-0">
-                  <span className="text-[11px] text-[#56615B] dark:text-[#A7B3AC] block">Negras</span>
-                  <span className="text-xs font-semibold text-[#171D1A] dark:text-[#F3EFE6] truncate block">
+                  <span className="text-[11px] text-[#5C5A54] dark:text-[#A3A199] block">Negras</span>
+                  <span className="text-xs font-semibold text-[#1F1E1B] dark:text-[#F1F0EC] truncate block">
                     {analysis.blackPlayer}
                   </span>
                 </div>
-                <span className="font-mono-chess text-lg font-bold text-[#D9AE4E]">
+                <span className="font-mono-chess text-lg font-bold text-[#81B64C]">
                   {analysis.blackAccuracy}%
                 </span>
               </div>
@@ -461,7 +461,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
             <div className="flex items-stretch gap-2.5">
               {/* Vertical Eval Bar */}
               <div
-                className="w-6 sm:w-7 rounded-lg overflow-hidden border border-[#33403A] bg-[#151C19] flex flex-col justify-end relative shrink-0"
+                className="w-6 sm:w-7 rounded-lg overflow-hidden border border-[#3D3B37] bg-[#21201D] flex flex-col justify-end relative shrink-0"
                 title={`Evaluación: ${formatEvalLabel(currentEvalCp)}`}
               >
                 <div
@@ -470,7 +470,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
                 />
                 <span
                   className={`absolute left-1/2 -translate-x-1/2 font-mono-chess text-[9px] font-bold leading-none ${
-                    whitePct >= 50 ? 'bottom-1.5 text-[#0E1311]' : 'top-1.5 text-[#F3EFE6]'
+                    whitePct >= 50 ? 'bottom-1.5 text-[#0E1311]' : 'top-1.5 text-[#F1F0EC]'
                   }`}
                 >
                   {formatEvalLabel(currentEvalCp)}
@@ -505,7 +505,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
                 onClick={() => setActivePly(0)}
                 disabled={activePly === 0}
                 aria-label="Inicio de la partida"
-                className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] disabled:opacity-40 cursor-pointer"
+                className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] disabled:opacity-40 cursor-pointer"
               >
                 <ChevronsLeft className="w-4 h-4" />
               </button>
@@ -514,7 +514,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
                 onClick={() => setActivePly((p) => Math.max(0, p - 1))}
                 disabled={activePly === 0}
                 aria-label="Jugada anterior"
-                className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] disabled:opacity-40 cursor-pointer"
+                className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] disabled:opacity-40 cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -523,7 +523,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
                 onClick={() => setActivePly((p) => Math.min(analysis.moves.length, p + 1))}
                 disabled={activePly >= analysis.moves.length}
                 aria-label="Siguiente jugada"
-                className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] disabled:opacity-40 cursor-pointer"
+                className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] disabled:opacity-40 cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -532,14 +532,14 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
                 onClick={() => setActivePly(analysis.moves.length)}
                 disabled={activePly >= analysis.moves.length}
                 aria-label="Final de la partida"
-                className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] disabled:opacity-40 cursor-pointer"
+                className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] disabled:opacity-40 cursor-pointer"
               >
                 <ChevronsRight className="w-4 h-4" />
               </button>
               <button
                 type="button"
                 onClick={() => setOrientation((o) => (o === 'w' ? 'b' : 'w'))}
-                className="min-h-[48px] px-3 flex items-center justify-center gap-1.5 rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] text-xs font-semibold cursor-pointer"
+                className="min-h-[48px] px-3 flex items-center justify-center gap-1.5 rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] text-xs font-semibold cursor-pointer"
               >
                 <RefreshCw className="w-4 h-4" />
                 <span>Voltear</span>
@@ -549,8 +549,8 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
                 onClick={() => setShowBestArrow((v) => !v)}
                 className={`min-h-[48px] px-3 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                   showBestArrow
-                    ? 'border-[#4FB279] bg-[#4FB279]/15 text-[#4FB279]'
-                    : 'border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] text-[#56615B] dark:text-[#A7B3AC]'
+                    ? 'border-[#81B64C] bg-[#81B64C]/15 text-[#81B64C]'
+                    : 'border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] text-[#5C5A54] dark:text-[#A3A199]'
                 }`}
               >
                 Flecha mejor jugada
@@ -561,26 +561,26 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
           {/* Right Column: Move Comment, Summary, Move Grid, Streaming Coach */}
           <div className="lg:col-span-6 space-y-4">
             {/* Active Move Breakdown */}
-            <div className="rounded-2xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] p-5">
+            <div className="rounded-lg border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] p-5">
               {activeMove ? (
                 <div className="space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <span className="font-mono-chess text-lg font-bold text-[#171D1A] dark:text-[#F3EFE6]">
+                      <span className="font-mono-chess text-lg font-bold text-[#1F1E1B] dark:text-[#F1F0EC]">
                         {activeMove.moveNumber}
                         {activeMove.color === 'w' ? '.' : '...'} {activeMove.san}
                       </span>
                       <ClassificationBadge classification={activeMove.classification} withLabel />
                     </div>
-                    <span className="font-mono-chess text-xs text-[#56615B] dark:text-[#A7B3AC]">
+                    <span className="font-mono-chess text-xs text-[#5C5A54] dark:text-[#A3A199]">
                       Eval {formatEvalLabel(activeMove.evalCp)}
                     </span>
                   </div>
-                  <p className="text-sm leading-relaxed text-[#171D1A] dark:text-[#F3EFE6]">
+                  <p className="text-sm leading-relaxed text-[#1F1E1B] dark:text-[#F1F0EC]">
                     {activeMove.comment}
                   </p>
                   {activeMove.bestMove && (
-                    <p className="text-xs text-[#4FB279] font-medium">
+                    <p className="text-xs text-[#81B64C] font-medium">
                       Alternativa recomendada:{' '}
                       <span className="font-mono-chess font-bold">{activeMove.bestMove}</span>
                     </p>
@@ -588,13 +588,13 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
                 </div>
               ) : (
                 <div className="space-y-2">
-                  <h2 className="font-serif text-lg font-bold text-[#171D1A] dark:text-[#F3EFE6]">
+                  <h2 className="font-serif text-lg font-bold text-[#1F1E1B] dark:text-[#F1F0EC]">
                     Resumen de la partida
                   </h2>
-                  <p className="text-sm leading-relaxed text-[#56615B] dark:text-[#A7B3AC]">
+                  <p className="text-sm leading-relaxed text-[#5C5A54] dark:text-[#A3A199]">
                     {analysis.summary}
                   </p>
-                  <p className="text-xs font-medium text-[#D9AE4E]">
+                  <p className="text-xs font-medium text-[#81B64C]">
                     Consejo clave: {analysis.keyTip}
                   </p>
                 </div>
@@ -603,20 +603,20 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
 
             {/* Summary & Tip card when viewing moves */}
             {activeMove && (
-              <div className="rounded-2xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] p-4 space-y-1.5">
-                <p className="text-xs font-semibold text-[#D9AE4E]">Veredicto del Gran Maestro</p>
-                <p className="text-xs leading-relaxed text-[#56615B] dark:text-[#A7B3AC]">
+              <div className="rounded-lg border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] p-4 space-y-1.5">
+                <p className="text-xs font-semibold text-[#81B64C]">Veredicto del Gran Maestro</p>
+                <p className="text-xs leading-relaxed text-[#5C5A54] dark:text-[#A3A199]">
                   {analysis.summary}
                 </p>
-                <p className="text-xs font-medium text-[#171D1A] dark:text-[#F3EFE6] pt-1">
+                <p className="text-xs font-medium text-[#1F1E1B] dark:text-[#F1F0EC] pt-1">
                   Consejo clave: {analysis.keyTip}
                 </p>
               </div>
             )}
 
             {/* Interactive Move List */}
-            <div className="rounded-2xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] p-4">
-              <h3 className="text-xs font-semibold text-[#171D1A] dark:text-[#F3EFE6] mb-2.5">
+            <div className="rounded-lg border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] p-4">
+              <h3 className="text-xs font-semibold text-[#1F1E1B] dark:text-[#F1F0EC] mb-2.5">
                 Jugadas analizadas ({analysis.moves.length})
               </h3>
               <div className="max-h-[210px] overflow-y-auto flex flex-wrap gap-1.5 pr-1">
@@ -629,8 +629,8 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
                       onClick={() => setActivePly(m.ply)}
                       className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg font-mono-chess text-xs transition cursor-pointer ${
                         selected
-                          ? 'bg-[#D9AE4E] text-[#0E1311] font-bold'
-                          : 'bg-[#F7F4EC] dark:bg-[#151C19] text-[#171D1A] dark:text-[#F3EFE6] hover:bg-[#ECE6D8] dark:hover:bg-[#25302B]'
+                          ? 'bg-[#81B64C] text-[#0E1311] font-bold'
+                          : 'bg-[#F1EFEA] dark:bg-[#21201D] text-[#1F1E1B] dark:text-[#F1F0EC] hover:bg-[#ECE6D8] dark:hover:bg-[#302E2B]'
                       }`}
                     >
                       <span>
@@ -645,19 +645,19 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
             </div>
 
             {/* Streaming AI Coach Chat */}
-            <div className="rounded-2xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] p-4 space-y-3">
+            <div className="rounded-lg border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] p-4 space-y-3">
               <div className="flex items-center gap-3">
                 <img
                   src={coachPortraitImg}
                   alt="Gran Maestro Aurelio, Entrenador IA"
                   referrerPolicy="no-referrer"
-                  className="w-10 h-10 rounded-xl object-cover border border-[#D9AE4E]/60 shrink-0"
+                  className="w-10 h-10 rounded-xl object-cover border border-[#81B64C]/60 shrink-0"
                 />
                 <div>
-                  <h3 className="text-sm font-bold text-[#171D1A] dark:text-[#F3EFE6]">
+                  <h3 className="text-sm font-bold text-[#1F1E1B] dark:text-[#F1F0EC]">
                     Entrenador IA · Consulta la posición actual
                   </h3>
-                  <p className="text-[11px] text-[#56615B] dark:text-[#A7B3AC]">
+                  <p className="text-[11px] text-[#5C5A54] dark:text-[#A3A199]">
                     Pregunta qué plan seguir o por qué falló una jugada en este tablero.
                   </p>
                 </div>
@@ -675,7 +675,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
                         key={preset}
                         type="button"
                         onClick={() => setChatQuestion(preset)}
-                        className="text-left text-[11px] px-2.5 py-1.5 rounded-lg border border-[#D3CBB8] dark:border-[#33403A] text-[#56615B] dark:text-[#A7B3AC] hover:border-[#D9AE4E] hover:text-[#171D1A] dark:hover:text-[#F3EFE6] cursor-pointer"
+                        className="text-left text-[11px] px-2.5 py-1.5 rounded-lg border border-[#D3CFC5] dark:border-[#3D3B37] text-[#5C5A54] dark:text-[#A3A199] hover:border-[#81B64C] hover:text-[#1F1E1B] dark:hover:text-[#F1F0EC] cursor-pointer"
                       >
                         {preset}
                       </button>
@@ -688,11 +688,11 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
                     key={msg.id}
                     className={`rounded-xl p-3 text-xs leading-relaxed ${
                       msg.role === 'user'
-                        ? 'bg-[#D9AE4E]/15 text-[#171D1A] dark:text-[#F3EFE6] ml-6'
-                        : 'bg-[#F7F4EC] dark:bg-[#151C19] text-[#171D1A] dark:text-[#F3EFE6] mr-4 border border-[#D3CBB8] dark:border-[#33403A]'
+                        ? 'bg-[#81B64C]/15 text-[#1F1E1B] dark:text-[#F1F0EC] ml-6'
+                        : 'bg-[#F1EFEA] dark:bg-[#21201D] text-[#1F1E1B] dark:text-[#F1F0EC] mr-4 border border-[#D3CFC5] dark:border-[#3D3B37]'
                     }`}
                   >
-                    <span className="block text-[10px] font-semibold text-[#D9AE4E] mb-0.5">
+                    <span className="block text-[10px] font-semibold text-[#81B64C] mb-0.5">
                       {msg.role === 'user' ? 'Tú' : 'Gran Maestro Aurelio'}
                     </span>
                     {msg.text || '...'}
@@ -711,13 +711,13 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
                   value={chatQuestion}
                   onChange={(e) => setChatQuestion(e.target.value)}
                   placeholder="Pregunta sobre esta posición..."
-                  className="flex-1 min-h-[48px] rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-[#F7F4EC] dark:bg-[#151C19] px-3.5 text-xs text-[#171D1A] dark:text-[#F3EFE6] focus:outline-none focus:border-[#D9AE4E]"
+                  className="flex-1 min-h-[48px] rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] bg-[#F1EFEA] dark:bg-[#21201D] px-3.5 text-xs text-[#1F1E1B] dark:text-[#F1F0EC] focus:outline-none focus:border-[#81B64C]"
                 />
                 <button
                   type="submit"
                   disabled={chatStreaming || !chatQuestion.trim()}
                   aria-label="Enviar pregunta al entrenador"
-                  className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl bg-[#D9AE4E] text-[#0E1311] disabled:opacity-45 cursor-pointer"
+                  className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-xl bg-[#81B64C] text-[#0E1311] disabled:opacity-45 cursor-pointer"
                 >
                   {chatStreaming ? (
                     <Loader2 className="w-4 h-4 animate-spin" />

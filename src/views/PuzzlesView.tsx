@@ -54,7 +54,7 @@ export const PuzzlesView: React.FC = () => {
     return {
       from: expected.slice(0, 2),
       to: expected.slice(2, 4),
-      color: '#4FB279',
+      color: '#81B64C',
     };
   })();
 
@@ -113,27 +113,27 @@ export const PuzzlesView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className="space-y-6 animate-view-enter">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#D3CFC5] dark:border-[#3D3B37] pb-4">
         <div>
-          <p className="text-xs font-medium text-[#D9AE4E]">
+          <p className="text-xs font-medium text-[#5C5A54] dark:text-[#A3A199]">
             Puzle {puzzleIndex + 1} de {TACTICAL_PUZZLES.length} · {puzzle.elo} Elo · {puzzle.theme}
           </p>
-          <h1 className="mt-1 font-serif text-2xl sm:text-3xl font-bold text-[#171D1A] dark:text-[#F3EFE6]">
+          <h1 className="mt-1 font-serif text-2xl sm:text-3xl font-bold text-[#1F1E1B] dark:text-[#F1F0EC]">
             {puzzle.title}
           </h1>
         </div>
 
         <div className="flex items-center gap-5 text-sm">
           <div>
-            <span className="text-xs text-[#56615B] dark:text-[#A7B3AC] block">Elo Táctico</span>
-            <span className="font-mono-chess text-lg font-bold text-[#D9AE4E]">
+            <span className="text-xs text-[#5C5A54] dark:text-[#A3A199] block">Elo Táctico</span>
+            <span className="font-mono-chess text-lg font-bold text-[#81B64C]">
               {profile.puzzleElo}
             </span>
           </div>
           <div>
-            <span className="text-xs text-[#56615B] dark:text-[#A7B3AC] block">Racha</span>
-            <span className="font-mono-chess text-lg font-bold text-[#4FB279]">
+            <span className="text-xs text-[#5C5A54] dark:text-[#A3A199] block">Racha</span>
+            <span className="font-mono-chess text-lg font-bold text-[#81B64C]">
               {profile.puzzleStreak}
             </span>
           </div>
@@ -158,23 +158,23 @@ export const PuzzlesView: React.FC = () => {
               type="button"
               onClick={handleShowHint}
               disabled={status === 'solved'}
-              className="min-h-[48px] flex items-center justify-center gap-2 rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] px-3 text-xs font-semibold text-[#171D1A] dark:text-[#F3EFE6] hover:border-[#4FB279] disabled:opacity-45 transition cursor-pointer"
+              className="min-h-[48px] flex items-center justify-center gap-2 rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] px-3 text-xs font-semibold text-[#1F1E1B] dark:text-[#F1F0EC] hover:border-[#81B64C] disabled:opacity-45 transition cursor-pointer"
             >
-              <HelpCircle className="w-4 h-4 text-[#4FB279]" />
+              <HelpCircle className="w-4 h-4 text-[#81B64C]" />
               <span>Pista</span>
             </button>
             <button
               type="button"
               onClick={handleRetry}
-              className="min-h-[48px] flex items-center justify-center gap-2 rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] px-3 text-xs font-semibold text-[#171D1A] dark:text-[#F3EFE6] hover:border-[#D9AE4E] transition cursor-pointer"
+              className="min-h-[48px] flex items-center justify-center gap-2 rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] px-3 text-xs font-semibold text-[#1F1E1B] dark:text-[#F1F0EC] hover:border-[#81B64C] transition cursor-pointer"
             >
-              <RotateCcw className="w-4 h-4 text-[#D9AE4E]" />
+              <RotateCcw className="w-4 h-4 text-[#81B64C]" />
               <span>Reintentar</span>
             </button>
             <button
               type="button"
               onClick={() => setOrientation((o) => (o === 'w' ? 'b' : 'w'))}
-              className="min-h-[48px] flex items-center justify-center gap-2 rounded-xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] px-3 text-xs font-semibold text-[#171D1A] dark:text-[#F3EFE6] hover:border-[#D9AE4E] transition cursor-pointer"
+              className="min-h-[48px] flex items-center justify-center gap-2 rounded-xl border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] px-3 text-xs font-semibold text-[#1F1E1B] dark:text-[#F1F0EC] hover:border-[#81B64C] transition cursor-pointer"
             >
               <RefreshCw className="w-4 h-4" />
               <span>Voltear</span>
@@ -182,7 +182,7 @@ export const PuzzlesView: React.FC = () => {
             <button
               type="button"
               onClick={handleNext}
-              className="min-h-[48px] flex items-center justify-center gap-2 rounded-xl bg-[#D9AE4E] px-3 text-xs font-semibold text-[#0E1311] hover:brightness-105 transition cursor-pointer"
+              className="min-h-[48px] flex items-center justify-center gap-2 rounded-xl bg-[#81B64C] px-3 text-xs font-semibold text-[#0E1311] hover:brightness-105 transition cursor-pointer"
             >
               <span>Siguiente</span>
               <ChevronRight className="w-4 h-4" />
@@ -192,11 +192,11 @@ export const PuzzlesView: React.FC = () => {
 
         {/* Status, explanation & puzzle selector */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="rounded-2xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] p-5">
-            <p className="text-sm font-semibold text-[#171D1A] dark:text-[#F3EFE6]">
+          <div className="rounded-lg border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] p-5">
+            <p className="text-sm font-semibold text-[#1F1E1B] dark:text-[#F1F0EC]">
               Turno de las {playerColor === 'w' ? 'Blancas' : 'Negras'}
             </p>
-            <p className="mt-1 text-xs text-[#56615B] dark:text-[#A7B3AC]">
+            <p className="mt-1 text-xs text-[#5C5A54] dark:text-[#A3A199]">
               {status === 'solving' && 'Encuentra la mejor continuación táctica en el tablero.'}
               {status === 'waiting_bot' && '¡Buena jugada! El rival responde...'}
               {status === 'wrong' && 'Esa no es la jugada exacta. Pulsa Reintentar para volver a probar.'}
@@ -204,8 +204,8 @@ export const PuzzlesView: React.FC = () => {
             </p>
 
             {showHint && status !== 'solved' && (
-              <div className="mt-4 rounded-xl border border-[#4FB279]/40 bg-[#4FB279]/10 p-3.5 text-sm text-[#171D1A] dark:text-[#F3EFE6]">
-                <span className="font-semibold text-[#4FB279] block text-xs mb-1">Pista táctica</span>
+              <div className="mt-4 rounded-xl border border-[#81B64C]/40 bg-[#81B64C]/10 p-3.5 text-sm text-[#1F1E1B] dark:text-[#F1F0EC]">
+                <span className="font-semibold text-[#81B64C] block text-xs mb-1">Pista táctica</span>
                 {puzzle.hintText}
               </div>
             )}
@@ -215,7 +215,7 @@ export const PuzzlesView: React.FC = () => {
                 <XCircle className="w-5 h-5 text-[#E04F5F] shrink-0 mt-0.5" />
                 <div>
                   <p className="text-sm font-semibold text-[#E04F5F]">Jugada incorrecta</p>
-                  <p className="text-xs text-[#56615B] dark:text-[#A7B3AC] mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#A3A199] mt-0.5">
                     Revisa las amenazas de jaque, captura o desvío y vuelve a intentarlo.
                   </p>
                 </div>
@@ -224,11 +224,11 @@ export const PuzzlesView: React.FC = () => {
 
             {status === 'solved' && (
               <div className="mt-4 space-y-3">
-                <div className="flex items-start gap-2.5 rounded-xl border border-[#4FB279]/40 bg-[#4FB279]/10 p-3.5">
-                  <CheckCircle2 className="w-5 h-5 text-[#4FB279] shrink-0 mt-0.5" />
+                <div className="flex items-start gap-2.5 rounded-xl border border-[#81B64C]/40 bg-[#81B64C]/10 p-3.5">
+                  <CheckCircle2 className="w-5 h-5 text-[#81B64C] shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-sm font-semibold text-[#4FB279]">¡Puzle resuelto!</p>
-                    <p className="text-sm text-[#171D1A] dark:text-[#F3EFE6] mt-1 leading-relaxed">
+                    <p className="text-sm font-semibold text-[#81B64C]">¡Puzle resuelto!</p>
+                    <p className="text-sm text-[#1F1E1B] dark:text-[#F1F0EC] mt-1 leading-relaxed">
                       {puzzle.explanation}
                     </p>
                   </div>
@@ -236,7 +236,7 @@ export const PuzzlesView: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="w-full min-h-[48px] rounded-xl bg-[#4FB279] text-sm font-semibold text-[#0E1311] hover:brightness-105 transition cursor-pointer"
+                  className="w-full min-h-[48px] rounded-xl bg-[#81B64C] text-sm font-semibold text-[#0E1311] hover:brightness-105 transition cursor-pointer"
                 >
                   Siguiente puzle
                 </button>
@@ -245,11 +245,11 @@ export const PuzzlesView: React.FC = () => {
           </div>
 
           {/* Progressive Puzzle Selector */}
-          <div className="rounded-2xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] p-4">
-            <h2 className="text-sm font-semibold text-[#171D1A] dark:text-[#F3EFE6] mb-3">
+          <div className="rounded-lg border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] p-4">
+            <h2 className="text-sm font-semibold text-[#1F1E1B] dark:text-[#F1F0EC] mb-3">
               Colección progresiva (620 – 1590 Elo)
             </h2>
-            <div className="max-h-[300px] overflow-y-auto divide-y divide-[#D3CBB8]/60 dark:divide-[#33403A]/60 pr-1">
+            <div className="max-h-[300px] overflow-y-auto divide-y divide-[#D3CFC5]/60 dark:divide-[#3D3B37]/60 pr-1">
               {TACTICAL_PUZZLES.map((item, idx) => {
                 const done = progressMap[item.id]?.status === 'completed';
                 const active = idx === puzzleIndex;
@@ -260,7 +260,7 @@ export const PuzzlesView: React.FC = () => {
                     onClick={() => setPuzzleIndex(idx)}
                     className={`w-full min-h-[48px] px-3 py-2 text-left flex items-center justify-between gap-2 transition cursor-pointer ${
                       active
-                        ? 'bg-[#D9AE4E]/15 text-[#171D1A] dark:text-[#F3EFE6]'
+                        ? 'bg-[#81B64C]/15 text-[#1F1E1B] dark:text-[#F1F0EC]'
                         : 'hover:bg-[#ECE6D8]/60 dark:hover:bg-[#25302B]'
                     }`}
                   >
@@ -268,13 +268,13 @@ export const PuzzlesView: React.FC = () => {
                       <p className="text-sm font-medium truncate">
                         {idx + 1}. {item.title}
                       </p>
-                      <p className="text-xs text-[#56615B] dark:text-[#A7B3AC] truncate">
+                      <p className="text-xs text-[#5C5A54] dark:text-[#A3A199] truncate">
                         {item.theme}
                       </p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="font-mono-chess text-xs text-[#D9AE4E]">{item.elo}</span>
-                      {done && <CheckCircle2 className="w-4 h-4 text-[#4FB279]" />}
+                      <span className="font-mono-chess text-xs text-[#81B64C]">{item.elo}</span>
+                      {done && <CheckCircle2 className="w-4 h-4 text-[#81B64C]" />}
                     </div>
                   </button>
                 );

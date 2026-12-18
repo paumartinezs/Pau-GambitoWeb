@@ -7,6 +7,7 @@ import {
   LogOut,
   Monitor,
   Moon,
+  Palette,
   Puzzle,
   Sparkles,
   Sun,
@@ -16,10 +17,12 @@ import {
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PWAInstallButton } from './components/PWAInstallButton';
+import { AppearanceProvider } from './context/AppearanceContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { AnalyzedGameRecord } from './types/chess';
 import { isSoundMuted, setSoundMuted } from './utils/sound';
 import { AnalysisView } from './views/AnalysisView';
+import { AppearanceView } from './views/AppearanceView';
 import { BotsView } from './views/BotsView';
 import { AppRoute, HomeView } from './views/HomeView';
 import { LearnView } from './views/LearnView';
@@ -33,6 +36,7 @@ const ROUTE_HASHES: Record<AppRoute, string> = {
   learn: '#/aprender',
   bots: '#/bots',
   analysis: '#/analisis',
+  appearance: '#/apariencia',
 };
 
 function parseHashToRoute(): AppRoute {
@@ -41,16 +45,20 @@ function parseHashToRoute(): AppRoute {
   if (h.startsWith('#/aprender')) return 'learn';
   if (h.startsWith('#/bots')) return 'bots';
   if (h.startsWith('#/analisis')) return 'analysis';
+  if (h.startsWith('#/apariencia')) return 'appearance';
   return 'home';
 }
 
-const NAV_ITEMS: { id: AppRoute; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+const SIDEBAR_NAV: { id: AppRoute; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'home', label: 'Inicio', icon: Home },
+  { id: 'bots', label: 'Bots', icon: Bot },
   { id: 'puzzles', label: 'Puzles', icon: Puzzle },
   { id: 'learn', label: 'Aprender', icon: BookOpen },
-  { id: 'bots', label: 'Bots', icon: Bot },
   { id: 'analysis', label: 'Análisis', icon: Sparkles },
+  { id: 'appearance', label: 'Apariencia', icon: Palette },
 ];
+
+const MOBILE_NAV = SIDEBAR_NAV.filter((item) => item.id !== 'appearance');
 
 const GambitoShell: React.FC = () => {
   const { user, profile, authError, signingIn, signInWithGoogle, logout } = useAuth();
@@ -74,7 +82,7 @@ const GambitoShell: React.FC = () => {
       document.documentElement.classList.toggle('dark', shouldBeDark);
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) {
-        metaTheme.setAttribute('content', shouldBeDark ? '#0E1311' : '#F7F4EC');
+        metaTheme.setAttribute('content', shouldBeDark ? '#161512' : '#F1EFEA');
       }
     };
     applyTheme();
@@ -127,27 +135,24 @@ const GambitoShell: React.FC = () => {
   const themeLabel = themeMode === 'dark' ? 'Oscuro' : themeMode === 'light' ? 'Claro' : 'Sistema';
 
   return (
-    <div className="min-h-screen bg-[#F7F4EC] text-[#171D1A] dark:bg-[#0E1311] dark:text-[#F3EFE6] flex flex-col md:flex-row">
-      {/* Desktop Navigation Rail */}
-      <aside className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 border-r border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#151C19] z-30">
-        <div className="p-6 pb-4">
+    <div className="min-h-screen bg-[#F1EFEA] text-[#1F1E1B] dark:bg-[#161512] dark:text-[#F1F0EC] flex flex-col md:flex-row">
+      {/* Barra lateral fija en escritorio */}
+      <aside className="hidden md:flex md:w-56 md:flex-col md:fixed md:inset-y-0 border-r border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#21201D] z-30">
+        <div className="px-5 pt-5 pb-4">
           <a
             href="#/"
             onClick={(e) => {
               e.preventDefault();
               navigate('home');
             }}
-            className="font-serif text-2xl font-bold tracking-tight text-[#171D1A] dark:text-[#F3EFE6] block"
+            className="font-serif text-xl font-bold tracking-tight text-[#1F1E1B] dark:text-[#F1F0EC] block whitespace-nowrap"
           >
             Gambito
           </a>
-          <p className="text-xs text-[#56615B] dark:text-[#A7B3AC] mt-0.5">
-            Academia de Ajedrez
-          </p>
         </div>
 
-        <nav className="flex-1 px-3 space-y-1" aria-label="Navegación principal">
-          {NAV_ITEMS.map((item) => {
+        <nav className="flex-1 px-2.5 space-y-0.5" aria-label="Navegación principal">
+          {SIDEBAR_NAV.map((item) => {
             const Icon = item.icon;
             const active = route === item.id;
             return (
@@ -155,35 +160,36 @@ const GambitoShell: React.FC = () => {
                 key={item.id}
                 type="button"
                 onClick={() => navigate(item.id)}
-                className={`w-full min-h-[48px] flex items-center gap-3 px-3.5 rounded-xl text-sm font-medium transition cursor-pointer ${
+                className={`w-full min-h-[44px] flex items-center gap-3 px-3 rounded-md text-sm font-medium transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#D9AE4E]/15 text-[#171D1A] dark:text-[#F3EFE6] font-semibold'
-                    : 'text-[#56615B] dark:text-[#A7B3AC] hover:bg-[#ECE6D8] dark:hover:bg-[#1E2723] hover:text-[#171D1A] dark:hover:text-[#F3EFE6]'
+                    ? 'bg-[#81B64C]/16 text-[#1F1E1B] dark:text-[#F1F0EC] font-semibold'
+                    : 'text-[#5C5A54] dark:text-[#A3A199] hover:bg-[#E7E4DC] dark:hover:bg-[#302E2B] hover:text-[#1F1E1B] dark:hover:text-[#F1F0EC]'
                 }`}
               >
-                <Icon className={`w-5 h-5 shrink-0 ${active ? 'text-[#D9AE4E]' : ''}`} />
+                <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#81B64C]' : ''}`} />
                 <span className="whitespace-nowrap">{item.label}</span>
               </button>
             );
           })}
         </nav>
 
-        <div className="p-4 border-t border-[#D3CBB8] dark:border-[#33403A] space-y-3">
+        <div className="p-3 border-t border-[#D3CFC5] dark:border-[#3D3B37] space-y-2.5">
           <PWAInstallButton />
 
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-1.5">
             <button
               type="button"
               onClick={cycleTheme}
+              aria-label={`Cambiar tema (${themeLabel})`}
               title={`Tema: ${themeLabel}`}
-              className="min-h-[44px] flex items-center justify-center gap-1.5 rounded-xl border border-[#D3CBB8] dark:border-[#33403A] px-2.5 text-xs font-medium text-[#56615B] dark:text-[#A7B3AC] hover:text-[#171D1A] dark:hover:text-[#F3EFE6] cursor-pointer"
+              className="min-h-[40px] flex items-center justify-center gap-1.5 rounded-md border border-[#D3CFC5] dark:border-[#3D3B37] px-2 text-xs font-medium text-[#5C5A54] dark:text-[#A3A199] hover:text-[#1F1E1B] dark:hover:text-[#F1F0EC] cursor-pointer"
             >
               {themeMode === 'dark' ? (
-                <Moon className="w-4 h-4 text-[#D9AE4E]" />
+                <Moon className="w-3.5 h-3.5 text-[#81B64C]" />
               ) : themeMode === 'light' ? (
-                <Sun className="w-4 h-4 text-[#D9AE4E]" />
+                <Sun className="w-3.5 h-3.5 text-[#81B64C]" />
               ) : (
-                <Monitor className="w-4 h-4 text-[#D9AE4E]" />
+                <Monitor className="w-3.5 h-3.5 text-[#81B64C]" />
               )}
               <span>{themeLabel}</span>
             </button>
@@ -191,13 +197,14 @@ const GambitoShell: React.FC = () => {
             <button
               type="button"
               onClick={toggleSound}
+              aria-label={muted ? 'Activar sonido' : 'Silenciar sonido'}
               title={muted ? 'Activar sonido' : 'Silenciar sonido'}
-              className="min-h-[44px] flex items-center justify-center gap-1.5 rounded-xl border border-[#D3CBB8] dark:border-[#33403A] px-2.5 text-xs font-medium text-[#56615B] dark:text-[#A7B3AC] hover:text-[#171D1A] dark:hover:text-[#F3EFE6] cursor-pointer"
+              className="min-h-[40px] flex items-center justify-center gap-1.5 rounded-md border border-[#D3CFC5] dark:border-[#3D3B37] px-2 text-xs font-medium text-[#5C5A54] dark:text-[#A3A199] hover:text-[#1F1E1B] dark:hover:text-[#F1F0EC] cursor-pointer"
             >
               {muted ? (
-                <VolumeX className="w-4 h-4" />
+                <VolumeX className="w-3.5 h-3.5" />
               ) : (
-                <Volume2 className="w-4 h-4 text-[#4FB279]" />
+                <Volume2 className="w-3.5 h-3.5 text-[#81B64C]" />
               )}
               <span>{muted ? 'Mudo' : 'Audio'}</span>
             </button>
@@ -205,22 +212,22 @@ const GambitoShell: React.FC = () => {
 
           {user ? (
             <div className="flex items-center justify-between gap-2 pt-1">
-              <div className="flex items-center gap-2.5 min-w-0">
+              <div className="flex items-center gap-2 min-w-0">
                 {user.photoURL ? (
                   <img
                     src={user.photoURL}
                     alt={profile.displayName}
                     referrerPolicy="no-referrer"
-                    className="w-8 h-8 rounded-full object-cover shrink-0"
+                    className="w-7 h-7 rounded-full object-cover shrink-0"
                   />
                 ) : (
-                  <div className="w-8 h-8 rounded-full bg-[#D9AE4E] text-[#0E1311] font-bold text-xs flex items-center justify-center shrink-0">
+                  <div className="w-7 h-7 rounded-full bg-[#81B64C] text-white font-bold text-xs flex items-center justify-center shrink-0">
                     {profile.displayName.slice(0, 1).toUpperCase()}
                   </div>
                 )}
                 <div className="min-w-0">
                   <p className="text-xs font-semibold truncate">{profile.displayName}</p>
-                  <p className="font-mono-chess text-[11px] text-[#D9AE4E]">
+                  <p className="font-mono-chess text-[11px] text-[#81B64C]">
                     {profile.puzzleElo} Elo
                   </p>
                 </div>
@@ -229,7 +236,7 @@ const GambitoShell: React.FC = () => {
                 type="button"
                 onClick={() => void logout()}
                 aria-label="Cerrar sesión"
-                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-[#56615B] dark:text-[#A7B3AC] hover:text-[#E04F5F] cursor-pointer"
+                className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-md text-[#5C5A54] dark:text-[#A3A199] hover:text-[#FA412D] cursor-pointer"
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -239,59 +246,57 @@ const GambitoShell: React.FC = () => {
               type="button"
               onClick={() => void signInWithGoogle()}
               disabled={signingIn}
-              className="w-full min-h-[48px] flex items-center justify-center gap-2 rounded-xl bg-[#25302B] text-[#F3EFE6] px-3 text-xs font-semibold hover:bg-[#D9AE4E] hover:text-[#0E1311] transition cursor-pointer"
+              className="g-btn-press w-full min-h-[42px] flex items-center justify-center gap-2 rounded-md bg-[#302E2B] hover:bg-[#81B64C] text-[#F1F0EC] hover:text-white px-3 text-xs font-semibold cursor-pointer"
             >
-              <LogIn className="w-4 h-4" />
+              <LogIn className="w-3.5 h-3.5" />
               <span>{signingIn ? 'Conectando...' : 'Entrar con Google'}</span>
             </button>
           )}
-          {authError && <p className="text-[11px] text-[#E04F5F]">{authError}</p>}
+          {authError && <p className="text-[11px] text-[#FA412D]">{authError}</p>}
         </div>
       </aside>
 
-      {/* Mobile Compact Header */}
-      <header className="md:hidden sticky top-0 z-30 pt-safe border-b border-[#D3CBB8] dark:border-[#33403A] bg-white/95 dark:bg-[#151C19]/95 backdrop-blur-md px-4 h-14 flex items-center justify-between gap-3">
+      {/* Cabecera compacta móvil */}
+      <header className="md:hidden sticky top-0 z-30 pt-safe border-b border-[#D3CFC5] dark:border-[#3D3B37] bg-white/95 dark:bg-[#21201D]/95 backdrop-blur-md px-3.5 h-13 flex items-center justify-between gap-2">
         <a
           href="#/"
           onClick={(e) => {
             e.preventDefault();
             navigate('home');
           }}
-          className="font-serif text-xl font-bold text-[#171D1A] dark:text-[#F3EFE6] whitespace-nowrap"
+          className="font-serif text-lg font-bold text-[#1F1E1B] dark:text-[#F1F0EC] whitespace-nowrap"
         >
           Gambito
         </a>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           <PWAInstallButton compact />
           <button
             type="button"
-            onClick={cycleTheme}
-            aria-label={`Cambiar tema (${themeLabel})`}
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#56615B] dark:text-[#A7B3AC] cursor-pointer"
+            onClick={() => navigate('appearance')}
+            aria-label="Abrir Apariencia"
+            className={`min-h-[42px] min-w-[42px] flex items-center justify-center rounded-md cursor-pointer ${
+              route === 'appearance'
+                ? 'text-[#81B64C] bg-[#81B64C]/12'
+                : 'text-[#5C5A54] dark:text-[#A3A199]'
+            }`}
           >
-            {themeMode === 'dark' ? (
-              <Moon className="w-4 h-4 text-[#D9AE4E]" />
-            ) : themeMode === 'light' ? (
-              <Sun className="w-4 h-4 text-[#D9AE4E]" />
-            ) : (
-              <Monitor className="w-4 h-4 text-[#D9AE4E]" />
-            )}
+            <Palette className="w-4 h-4" />
           </button>
           <button
             type="button"
             onClick={toggleSound}
             aria-label={muted ? 'Activar sonido' : 'Silenciar'}
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#56615B] dark:text-[#A7B3AC] cursor-pointer"
+            className="min-h-[42px] min-w-[42px] flex items-center justify-center rounded-md text-[#5C5A54] dark:text-[#A3A199] cursor-pointer"
           >
-            {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-[#4FB279]" />}
+            {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-[#81B64C]" />}
           </button>
           {user ? (
             <button
               type="button"
               onClick={() => void logout()}
               aria-label="Cerrar sesión"
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
+              className="min-h-[42px] min-w-[42px] flex items-center justify-center cursor-pointer"
             >
               {user.photoURL ? (
                 <img
@@ -301,7 +306,7 @@ const GambitoShell: React.FC = () => {
                   className="w-7 h-7 rounded-full object-cover"
                 />
               ) : (
-                <div className="w-7 h-7 rounded-full bg-[#D9AE4E] text-[#0E1311] font-bold text-xs flex items-center justify-center">
+                <div className="w-7 h-7 rounded-full bg-[#81B64C] text-white font-bold text-xs flex items-center justify-center">
                   {profile.displayName.slice(0, 1).toUpperCase()}
                 </div>
               )}
@@ -312,7 +317,7 @@ const GambitoShell: React.FC = () => {
               onClick={() => void signInWithGoogle()}
               disabled={signingIn}
               aria-label="Iniciar sesión con Google"
-              className="min-h-[44px] px-3 rounded-xl bg-[#D9AE4E] text-xs font-semibold text-[#0E1311] whitespace-nowrap cursor-pointer"
+              className="min-h-[38px] px-3 rounded-md bg-[#81B64C] text-xs font-semibold text-white whitespace-nowrap cursor-pointer"
             >
               Entrar
             </button>
@@ -320,9 +325,9 @@ const GambitoShell: React.FC = () => {
         </div>
       </header>
 
-      {/* Main Content Area */}
-      <main className="flex-1 md:pl-64 pb-24 md:pb-10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      {/* Contenido principal con transición suave de vista */}
+      <main className="flex-1 md:pl-56 pb-20 md:pb-10">
+        <div key={route} className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
           {route === 'home' && (
             <HomeView
               onNavigate={navigate}
@@ -338,16 +343,24 @@ const GambitoShell: React.FC = () => {
               externalSavedGame={externalSavedGame}
             />
           )}
+          {route === 'appearance' && (
+            <AppearanceView
+              themeMode={themeMode}
+              onChangeThemeMode={setThemeMode}
+              muted={muted}
+              onToggleSound={toggleSound}
+            />
+          )}
         </div>
       </main>
 
-      {/* Mobile Bottom Navigation Bar */}
+      {/* Barra inferior móvil (respetando safe-area-inset) */}
       <nav
         aria-label="Navegación inferior"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-[#D3CBB8] dark:border-[#33403A] bg-white/95 dark:bg-[#151C19]/95 backdrop-blur-md pb-safe"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-[#D3CFC5] dark:border-[#3D3B37] bg-white/95 dark:bg-[#21201D]/95 backdrop-blur-md pb-safe"
       >
         <div className="grid grid-cols-5">
-          {NAV_ITEMS.map((item) => {
+          {MOBILE_NAV.map((item) => {
             const Icon = item.icon;
             const active = route === item.id;
             return (
@@ -355,10 +368,8 @@ const GambitoShell: React.FC = () => {
                 key={item.id}
                 type="button"
                 onClick={() => navigate(item.id)}
-                className={`min-h-[54px] flex flex-col items-center justify-center gap-0.5 px-1 transition cursor-pointer ${
-                  active
-                    ? 'text-[#D9AE4E]'
-                    : 'text-[#56615B] dark:text-[#A7B3AC]'
+                className={`min-h-[52px] flex flex-col items-center justify-center gap-0.5 px-1 transition-colors cursor-pointer ${
+                  active ? 'text-[#81B64C]' : 'text-[#5C5A54] dark:text-[#A3A199]'
                 }`}
               >
                 <Icon className="w-5 h-5" />
@@ -379,9 +390,11 @@ const GambitoShell: React.FC = () => {
 export default function App() {
   return (
     <ErrorBoundary>
-      <AuthProvider>
-        <GambitoShell />
-      </AuthProvider>
+      <AppearanceProvider>
+        <AuthProvider>
+          <GambitoShell />
+        </AuthProvider>
+      </AppearanceProvider>
     </ErrorBoundary>
   );
 }

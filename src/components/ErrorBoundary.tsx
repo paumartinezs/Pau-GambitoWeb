@@ -29,18 +29,18 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center p-6 bg-[#F7F4EC] dark:bg-[#0E1311] text-[#171D1A] dark:text-[#F3EFE6]">
-          <div className="max-w-md w-full rounded-2xl border border-[#D3CBB8] dark:border-[#33403A] bg-white dark:bg-[#1E2723] p-6 shadow-xl">
-            <h2 className="font-serif text-2xl font-bold text-[#D9AE4E]">
+        <div className="min-h-screen flex items-center justify-center p-6 bg-[#F1EFEA] dark:bg-[#161512] text-[#1F1E1B] dark:text-[#F1F0EC]">
+          <div className="max-w-md w-full rounded-lg border border-[#D3CFC5] dark:border-[#3D3B37] bg-white dark:bg-[#262522] p-6 shadow-xl">
+            <h2 className="font-serif text-2xl font-bold text-[#81B64C]">
               Algo salió mal
             </h2>
-            <p className="mt-2 text-sm text-[#56615B] dark:text-[#A7B3AC]">
+            <p className="mt-2 text-sm text-[#5C5A54] dark:text-[#A3A199]">
               Se ha producido un fallo en la aplicación. Puedes recargar para continuar tu sesión.
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-5 w-full min-h-[48px] rounded-xl bg-[#D9AE4E] px-4 py-2.5 text-sm font-semibold text-[#0E1311] hover:brightness-105 transition cursor-pointer"
+              className="mt-5 w-full min-h-[48px] rounded-xl bg-[#81B64C] px-4 py-2.5 text-sm font-semibold text-[#161512] hover:brightness-105 transition cursor-pointer"
             >
               Recargar aplicación
             </button>

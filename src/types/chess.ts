@@ -147,4 +147,41 @@ export interface ChessBot {
   noiseCp: number;
   signaturePiece: PieceType;
   accentColor: string;
+  avatarUrl?: string;
 }
+
+export type BoardThemeId = 'classic' | 'wood' | 'blue' | 'gray' | 'lichess' | 'custom';
+
+export type PieceStyleId = 'classic' | 'minimalist' | 'bold';
+
+export interface BoardThemeColors {
+  light: string;
+  dark: string;
+  lastLight: string;
+  lastDark: string;
+  selectedLight: string;
+  selectedDark: string;
+  coordOnLight: string;
+  coordOnDark: string;
+}
+
+export interface AppearanceSettings {
+  boardTheme: BoardThemeId;
+  customLight: string;
+  customDark: string;
+  pieceStyle: PieceStyleId;
+  showCoordinates: boolean;
+  pieceAnimations: boolean;
+}
+
+export type ColorPreference = 'w' | 'b' | 'random';
+
+export interface BotGameConfig {
+  colorPreference: ColorPreference;
+  showEvalBar: boolean;
+  showAssistance: boolean;
+  showMoveComments: boolean;
+  showThreatArrows: boolean;
+  difficultyElo: number;
+}
+
