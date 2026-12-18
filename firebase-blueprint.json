@@ -1,0 +1,217 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "Perfil de Jugador",
+      "description": "Progreso y estadísticas de ajedrez del usuario autenticado.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "puzzleElo": {
+          "type": "number"
+        },
+        "puzzleStreak": {
+          "type": "number"
+        },
+        "bestPuzzleStreak": {
+          "type": "number"
+        },
+        "puzzlesSolvedCount": {
+          "type": "number"
+        },
+        "lessonsCompletedCount": {
+          "type": "number"
+        },
+        "openingsMasteredCount": {
+          "type": "number"
+        },
+        "botsDefeatedCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "puzzleElo",
+        "puzzleStreak",
+        "bestPuzzleStreak",
+        "puzzlesSolvedCount",
+        "lessonsCompletedCount",
+        "openingsMasteredCount",
+        "botsDefeatedCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProgressItem": {
+      "title": "Progreso por Ítem",
+      "description": "Registro de puzles, lecciones, aperturas o bots completados por el usuario.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["puzzle", "lesson", "opening", "bot"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["started", "completed", "defeated"]
+        },
+        "attempts": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "itemId",
+        "category",
+        "status",
+        "attempts",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AnalyzedGame": {
+      "title": "Partida Analizada",
+      "description": "Partida en PGN con evaluación jugada a jugada y consejos de Gemini.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gameId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "whitePlayer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "blackPlayer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "result": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "pgn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        },
+        "whiteAccuracy": {
+          "type": "number"
+        },
+        "blackAccuracy": {
+          "type": "number"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "keyTip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "moves": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "gameId",
+        "title",
+        "whitePlayer",
+        "blackPlayer",
+        "result",
+        "pgn",
+        "whiteAccuracy",
+        "blackAccuracy",
+        "summary",
+        "keyTip",
+        "moves",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Perfil privado y estadísticas globales de cada jugador."
+    },
+    "/users/{userId}/progress/{itemId}": {
+      "schema": {
+        "$ref": "#/entities/ProgressItem"
+      },
+      "description": "Progreso individual del jugador en puzles, lecciones, aperturas y bots."
+    },
+    "/users/{userId}/analyzedGames/{gameId}": {
+      "schema": {
+        "$ref": "#/entities/AnalyzedGame"
+      },
+      "description": "Historial de partidas analizadas por IA guardadas por el jugador."
+    }
+  }
+}

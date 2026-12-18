@@ -1,0 +1,6 @@
+{
+  "name": "Gambito — Academia de Ajedrez",
+  "description": "Academia interactiva de ajedrez en español con puzles tácticos, lecciones, aperturas gratuitas, bots por Elo y análisis con IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
